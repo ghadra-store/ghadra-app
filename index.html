@@ -129,3 +129,6 @@ e.target.textContent="تمت الإضافة ✓";
 setTimeout(()=>e.target.textContent="أضف للسلة",1000);
 });
 </script>
+<script>
+setInterval(()=>{document.querySelectorAll("div").forEach(d=>{if(d.style.position=="fixed"&&d.textContent.includes("المجموع"))d.style.bottom="75px"})},500);
+</script>
