@@ -362,6 +362,7 @@ window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg),"_blank")
 <script>
 document.addEventListener("click",function(e){let b=e.target.closest("button,a,div");if(!b||!b.textContent.includes("اطلب عبر واتساب"))return;e.preventDefault();e.stopPropagation();
 let raw=[];try{if(typeof cart!=="undefined"&&Array.isArray(cart))raw=cart.slice()}catch(err){}
+                                              alert(JSON.stringify(raw[0]));
 let grouped={};raw.forEach(function(s){s=String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)});let nums=s.match(/[\d,]+/g)||[];let price=+(nums[0]||"0").replace(/,/g,"");let name=s.replace(/[\d,]+/g,"").replace(/ريال/g,"").replace(/أضف للسلة/g,"").replace(/[-•]/g," ").replace(/\s+/g," ").trim()||"منتج";let key=name+"|"+price;if(!grouped[key])grouped[key]={name:name,price:price,qty:0};grouped[key].qty++});
 let total=0;let lines=Object.values(grouped).map(function(x){let line=x.price*x.qty;total+=line;return "• "+x.name+" × "+x.qty+" = "+line+" ريال"});
 let msg="طلب جديد من متجر غدرة:\n"+lines.join("\n")+"\n\nالإجمالي: "+total+" ريال";
