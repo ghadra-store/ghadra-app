@@ -323,3 +323,6 @@ if(t.includes("حسابي"))b.onclick=function(){openPanel("👤 حسابي","<b
 if(t.includes("الرئيسية"))b.onclick=function(){onePanel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
 });
 </script>
+<script>
+setInterval(function(){document.querySelectorAll("div").forEach(function(el){let t=el.textContent;if(t.includes("اطلب عبر واتساب")&&t.includes("تفريغ السلة")&&el.offsetHeight>40&&el.offsetHeight<90){el.style.bottom="70px";el.style.padding="2px 6px"}})},500);
+</script>
