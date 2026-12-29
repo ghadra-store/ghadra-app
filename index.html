@@ -190,4 +190,23 @@ d.style.cssText= background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;
 d.innerHTML=`<button onclick="delP(${i})" style="position:absolute;top:5px;left:5px;background:red;color:#fff;border:none;border-radius:50%;width:25px;height:25px">×</button>${p.img?`<img src="${p.img}" style="width:100%;height:110px;object-fit:cover;border-radius:8px">`:  }<div>${p.n}</div><div style="color:#c9a227">${p.pr}</div>`;
 grids[p.c].appendChild(d)});
 function delP(i){if(confirm( حذف المنتج؟ )){let p=getP();p.splice(i,1);saveP(p)}}
+</script><script>
+let G=document.querySelectorAll( .grid );
+let C=document.getElementById( pCat );
+C.innerHTML=  ;
+G.forEach(function(g,i){let s=g.closest( section );let t=s?s.querySelector( h2,h3 ):null;let o=document.createElement( option );o.value=i;o.textContent=t?t.innerText: قسم  +(i+1);C.appendChild(o)});
+function GP(){return JSON.parse(localStorage.getItem( ghadraP )|| [] )}
+function addProduct(){let f=document.getElementById( pImg ).files[0];let done=function(img){let p=GP();p.push({n:document.getElementById( pName ).value,pr:document.getElementById( pPrice ).value,c:+C.value,img:img});localStorage.setItem( ghadraP ,JSON.stringify(p));location.reload()};if(f){let r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(f)}else{done(  )}}
+document.querySelectorAll( #adminBox button ).forEach(function(b){if(b.textContent.trim()== إغلاق ){b.onclick=function(){document.getElementById( adminBox ).style.display= none }}});
+GP().forEach(function(p){if(!G[p.c])return;let d=document.createElement( div );d.style.cssText= background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;padding:10px;text-align:center ;d.innerHTML= <img src=" +p.img+ " style="width:100%;border-radius:8px"><h3> +p.n+ </h3><p> +p.pr+  ريال</p><button>أضف للسلة</button> ;G[p.c].appendChild(d)});
+</script>
+<script>
+let G=document.querySelectorAll(".grid");
+let C=document.getElementById("pCat");
+C.innerHTML="";
+G.forEach(function(g,i){let s=g.closest("section");let t=s?s.querySelector("h2,h3"):null;let o=document.createElement("option");o.value=i;o.textContent=t?t.innerText:"قسم "+(i+1);C.appendChild(o)});
+function GP(){return JSON.parse(localStorage.getItem("ghadraP")||"[]")}
+function addProduct(){let f=document.getElementById("pImg").files[0];let done=function(img){let p=GP();p.push({n:document.getElementById("pName").value,pr:document.getElementById("pPrice").value,c:+C.value,img:img});localStorage.setItem("ghadraP",JSON.stringify(p));location.reload()};if(f){let r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(f)}else{done("")}}
+let B=document.querySelectorAll("#adminBox button");B[1].onclick=function(){document.getElementById("adminBox").style.display="none"};
+GP().forEach(function(p){if(!G[p.c])return;let d=document.createElement("div");let im=document.createElement("img");im.src=p.img;im.style.width="100%";let h=document.createElement("h3");h.textContent=p.n;let pr=document.createElement("p");pr.textContent=p.pr+" ريال";let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(im);d.appendChild(h);d.appendChild(pr);d.appendChild(bt);G[p.c].appendChild(d)});
 </script>
