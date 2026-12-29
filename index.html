@@ -264,3 +264,6 @@ if(navBar&&typeof bottomBar!=="undefined"){navBar.style.flexWrap="wrap";navBar.s
 <script>
 let orderBar=null;document.querySelectorAll("div,section,footer").forEach(function(el){if(el.textContent.includes("مجموع الطلب")&&el.offsetHeight>0){if(!orderBar||el.offsetHeight<orderBar.offsetHeight){orderBar=el}}});
 if(orderBar){orderBar.style.cssText="position:fixed;bottom:152px;left:8px;right:8px;z-index:
+<script>
+setInterval(function(){let orderBar=null;document.querySelectorAll("div,section,footer").forEach(function(el){if(el.textContent.includes("مجموع الطلب")){if(!orderBar||el.textContent.length<orderBar.textContent.length){orderBar=el}}});if(orderBar){orderBar.style.cssText="display:block;position:fixed;bottom:152px;left:8px;right:8px;z-index:9998;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2);box-sizing:border-box"}},500);
+</script>
