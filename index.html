@@ -285,3 +285,12 @@ let panel=document.querySelector("body>div[style*='9997']");if(!panel)return;
 panel.innerHTML="<b>📁 الأقسام</b><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px'>"+cats.slice(0,10).map(function(c){return "<button style='padding:16px;border:none;border-radius:12px;background:#f3e8ff;font-size:16px'>"+c+"</button>"}).join("")+"</div><button onclick=\"this.parentElement.style.display='none'\" style='width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#eee;font-size:16px'>إغلاق</button>";panel.style.display="block"};
 });
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll("div,nav,footer").forEach(function(el){let t=el.textContent;
+if(t.includes("الرئيسية")&&t.includes("حسابي")&&el.offsetHeight>40&&el.offsetHeight<120){el.style.bottom="0px";el.style.zIndex="9999"}
+if(t.includes("اطلب عبر واتساب")&&t.includes("تفريغ السلة")&&el.offsetHeight>40&&el.offsetHeight<90){el.style.position="fixed";el.style.bottom="78px";el.style.left="0";el.style.right="0";el.style.zIndex="9998";el.style.background="#fff";el.style.padding="6px";el.style.boxSizing="border-box"}
+if(t.includes("المجموع:")&&t.includes("منتج")&&el.offsetHeight>30&&el.offsetHeight<80){el.style.position="fixed";el.style.bottom="142px";el.style.left="0";el.style.right="0";el.style.zIndex="9997"}
+});
+},500);
+</script>
