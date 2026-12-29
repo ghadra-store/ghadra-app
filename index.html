@@ -312,3 +312,14 @@ let myNav=document.createElement("div");myNav.style.cssText="position:fixed;bott
 [["🏠","الرئيسية"],["📁","الأقسام"],["🛒","السلة"],["❤️","المفضلة"],["👤","حسابي"]].forEach(function(x){let b=document.createElement("button");b.innerHTML=x[0]+"<br>"+x[1];b.style.cssText="border:none;background:none;font-size:14px;flex:1";b.onclick=function(){if(x[1]=="الرئيسية"){window.scrollTo({top:0,behavior:"smooth"});return}document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length<=12&&t.includes(x[1])&&el!==b&&!myNav.contains(el))el.click()})};myNav.appendChild(b)});
 document.body.appendChild(myNav);
 </script>
+<script>
+let onePanel=document.createElement("div");onePanel.style.cssText="display:none;position:fixed;bottom:150px;left:8px;right:8px;z-index:10003;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:48vh;overflow:auto;font-size:17px";document.body.appendChild(onePanel);
+function openPanel(title,body){document.querySelectorAll("body>div").forEach(function(d){if(d!==onePanel&&(d.style.zIndex=="9997"||d.style.zIndex=="10000"))d.style.display="none"});onePanel.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center'><b>"+title+"</b><button onclick=\"this.closest('div').parentElement.style.display='none'\" style='border:none;background:#eee;border-radius:50%;width:34px;height:34px;font-size:17px'>✕</button></div>"+body;onePanel.style.display="block"}
+document.querySelectorAll("button").forEach(function(b){let t=b.textContent;
+if(t.includes("الأقسام"))b.onclick=function(){let cats=[...document.querySelectorAll(".cat")].map(function(c){return c.textContent.trim()}).filter(Boolean);openPanel("📁 الأقسام","<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px'>"+[...new Set(cats)].map(function(c){return "<button style='padding:16px;border:none;border-radius:12px;background:#f3e8ff;font-size:16px'>"+c+"</button>"}).join("")+"</div>")};
+if(t.includes("السلة")&&!t.includes("تفريغ"))b.onclick=function(){let total="0";document.querySelectorAll("div").forEach(function(el){let m=el.textContent.match(/المجموع:?\s*([\d,]+)/);if(m&&el.textContent.includes("منتج"))total=m[1]});openPanel("🛒 السلة","<div style='display:flex;justify-content:space-between;padding-top:14px;font-size:19px'><span>المجموع</span><b>"+total+" ريال</b></div>")};
+if(t.includes("المفضلة"))b.onclick=function(){openPanel("❤️ المفضلة","<br>ما في منتجات مفضلة بعد")};
+if(t.includes("حسابي"))b.onclick=function(){openPanel("👤 حسابي","<br><input placeholder='الاسم' style='width:100%;padding:10px;margin-bottom:8px;box-sizing:border-box'><input placeholder='رقم الجوال' style='width:100%;padding:10px;box-sizing:border-box'>")};
+if(t.includes("الرئيسية"))b.onclick=function(){onePanel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
+});
+</script>
