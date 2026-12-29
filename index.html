@@ -267,3 +267,14 @@ if(orderBar){orderBar.style.cssText="position:fixed;bottom:152px;left:8px;right:
 <script>
 setInterval(function(){let orderBar=null;document.querySelectorAll("div,section,footer").forEach(function(el){if(el.textContent.includes("مجموع الطلب")){if(!orderBar||el.textContent.length<orderBar.textContent.length){orderBar=el}}});if(orderBar){orderBar.style.cssText="display:block;position:fixed;bottom:152px;left:8px;right:8px;z-index:9998;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2);box-sizing:border-box"}},500);
 </script>
+<script>
+let panel=document.createElement("div");panel.style.cssText="display:none;position:fixed;bottom:152px;left:8px;right:8px;z-index:9997;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:55vh;overflow:auto;font-size:17px";document.body.appendChild(panel);
+function showPanel(html){panel.innerHTML=html+'<button onclick="this.parentElement.style.display=\'none\'" style="width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#eee;font-size:16px">إغلاق</button>';panel.style.display="block"}
+document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length>12)return;
+if(t.includes("السلة")){el.onclick=function(){let bar=null;document.querySelectorAll("div,section").forEach(function(e){if(e.textContent.includes("مجموع الطلب")&&(!bar||e.textContent.length<bar.textContent.length))bar=e});showPanel("<b>🛒 السلة</b><br><br>"+(bar?bar.textContent.trim():"السلة فاضية"))}}
+if(t.includes("الأقسام")){el.onclick=function(){showPanel("<b>📁 الأقسام</b><br><br>ألعاب أطفال");window.scrollTo({top:0,behavior:"smooth"})}}
+if(t.includes("المفضلة")){el.onclick=function(){showPanel("<b>❤️ المفضلة</b><br><br>ما في منتجات مفضلة بعد")}}
+if(t.includes("حسابي")){el.onclick=function(){showPanel("<b>👤 حسابي</b><br><br><input id=accName placeholder='الاسم' style='width:100%;padding:10px;margin-bottom:8px;box-sizing:border-box'><input id=accPhone placeholder='رقم الجوال' style='width:100%;padding:10px;box-sizing:border-box'>")}}
+if(t.includes("الرئيسية")){el.onclick=function(){panel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})}}
+});
+</script>
