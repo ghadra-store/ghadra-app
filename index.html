@@ -179,7 +179,7 @@ items=items.map(s=>s.replace("ريالأضف للسلة","ريال"));
 <script>
 let grids=document.querySelectorAll( .grid );
 grids.forEach((g,i)=>{let t=g.closest( section )?.querySelector( h2,h3 )?.innerText|| قسم  +(i+1);pCat.innerHTML+=`<option value="${i}">${t}</option>`});
-function openAdmin(){if(prompt( كلمة السر )== 1234 )adminBox.style.display= block ;else alert( غلط )}
+function openAdmin(){adminBox.style.display='block'}
 function getP(){return JSON.parse(localStorage.getItem( ghadraP )|| [] )}
 function saveP(p){localStorage.setItem( ghadraP ,JSON.stringify(p));location.reload()}
 function addProduct(){let r=new FileReader();let f=pImg.files[0];
