@@ -5,27 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مؤسسة غدره</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f6f6f6;color:#222}
-header{background:#0a7a42;color:#fff;padding:24px 16px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0}
+body{font-family:sans-serif;margin:0;background:#f6f6f6;color:#222;padding-bottom:78px}
+header{background:#0a7a42;color:#fff;padding:18px 16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{margin:0;font-size:28px}
+.icons{font-size:24px}
+header p{margin:6px 0 0}
 main{padding:16px}
 .card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;box-sizing:border-box;font-size:16px}
+.banner{background:#e8f5ec;border:1px solid #bfe3cc;color:#0a7a42;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .cat{background:#eef7f1;border-radius:12px;padding:8px 6px 12px;text-align:center;font-size:15px;overflow:hidden}
 .cat img{width:100%;height:75px;object-fit:cover;border-radius:9px;display:block;margin-bottom:7px;background:#ddd}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;text-align:center}
+nav div span{display:block;font-size:22px}
+nav .active{color:#0a7a42;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
+<div class="top">
 <h1>مؤسسة غدره</h1>
+<div class="icons">🔔 🛒</div>
+</div>
 <p>التوصيل داخل صنعاء فقط</p>
 </header>
 <main>
 <div class="card">
 <input type="search" placeholder="ابحث عن منتج">
 </div>
+<div class="banner">🚚 توصيل سريع داخل صنعاء</div>
 <div class="card">
 <h2>أقسام المؤسسة</h2>
 <div class="grid">
@@ -63,8 +73,15 @@ input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;box-sizin
 </div>
 <div class="card">
 <h2>طرق الدفع</h2>
-<p>كاش عند الاستلام، جيب، موبايل موني، فلوسك، ون كاش، كاش</p>
+<p>كاش عند الاستلام، جيب، موبايل موني، فلوسك، ون كاش، كاش، كريمي جوال</p>
 </div>
 </main>
+<nav>
+<div class="active"><span>🏠</span>الرئيسية</div>
+<div><span>🗂️</span>الأقسام</div>
+<div><span>🛒</span>السلة</div>
+<div><span>❤️</span>المفضلة</div>
+<div><span>👤</span>حسابي</div>
+</nav>
 </body>
 </html>
