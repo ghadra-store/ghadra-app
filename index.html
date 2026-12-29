@@ -149,3 +149,13 @@ let msg="طلب جديد من الموقع:\n"+items.join("\n");
 window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg));
 };
 </script>
+<script>
+document.addEventListener("click",e=>{
+if(e.target.textContent.trim()!="أضف للسلة")return;
+let lines=e.target.parentElement.innerText.split("\n");
+items.push(lines[0]+" - "+lines[1]);
+document.querySelectorAll("button").forEach(b=>{
+if(b.textContent.includes("اطلب عبر"))b.style.display="block";
+});
+},true);
+</script>
