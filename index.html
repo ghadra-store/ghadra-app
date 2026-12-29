@@ -210,3 +210,13 @@ function addProduct(){let f=document.getElementById("pImg").files[0];let done=fu
 let B=document.querySelectorAll("#adminBox button");B[1].onclick=function(){document.getElementById("adminBox").style.display="none"};
 GP().forEach(function(p){if(!G[p.c])return;let d=document.createElement("div");let im=document.createElement("img");im.src=p.img;im.style.width="100%";let h=document.createElement("h3");h.textContent=p.n;let pr=document.createElement("p");pr.textContent=p.pr+" ريال";let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(im);d.appendChild(h);d.appendChild(pr);d.appendChild(bt);G[p.c].appendChild(d)});
 </script>
+<script>
+let Cats=document.querySelectorAll(".cat");
+let C2=document.getElementById("pCat");
+C2.innerHTML="";
+Cats.forEach(function(el,i){let o=document.createElement("option");o.value=i;o.textContent=el.textContent.trim();C2.appendChild(o)});
+function GP2(){return JSON.parse(localStorage.getItem("ghadraP2")||"[]")}
+function addProduct(){let f=document.getElementById("pImg").files[0];let done=function(img){let p=GP2();p.push({n:document.getElementById("pName").value,pr:document.getElementById("pPrice").value,c:+C2.value,cn:C2.options[C2.selectedIndex].textContent,img:img});localStorage.setItem("ghadraP2",JSON.stringify(p));location.reload()};if(f){let r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(f)}else{done("")}}
+let Grid=document.querySelector(".grid");
+GP2().forEach(function(p){let d=document.createElement("div");d.className="cat";let im=document.createElement("img");im.src=p.img;let h=document.createElement("div");h.textContent=p.n+" - "+p.cn;let pr=document.createElement("div");pr.textContent=p.pr+" ريال";let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(im);d.appendChild(h);d.appendChild(pr);d.appendChild(bt);Grid.appendChild(d)});
+</script>
