@@ -294,3 +294,13 @@ if(t.includes("المجموع:")&&t.includes("منتج")&&el.offsetHeight>30&&el
 });
 },500);
 </script>
+<script>
+setInterval(function(){document.querySelectorAll("div").forEach(function(el){if(el.textContent.includes("المجموع:")&&el.textContent.includes("منتج")&&el.offsetHeight>30&&el.offsetHeight<80)el.style.display="none"})},500);
+let cp=document.createElement("div");cp.style.cssText="display:none;position:fixed;bottom:150px;left:8px;right:8px;z-index:10000;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:55vh;overflow:auto;font-size:17px";document.body.appendChild(cp);
+document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length>12||!t.includes("السلة"))return;
+el.onclick=function(){let cart=[];try{cart=JSON.parse(localStorage.getItem("ghadraCart")||"[]")}catch(e){}
+let items=Array.isArray(cart)?cart:Object.values(cart);let total=0;
+let rows=items.map(function(i){let name=i.name||i.title||i.product||"منتج";let price=+i.price||0;let qty=+i.qty||+i.quantity||+i.count||1;total+=price*qty;return "<div style= display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee ><span>"+name+" × "+qty+"</span><b>"+(price*qty)+" ريال</b></div>"}).join("");
+cp.innerHTML="<b>🛒 السلة</b><br>"+(rows||"<br>السلة فاضية")+"<div style= display:flex;justify-content:space-between;padding-top:12px;font-size:19px ><span>المجموع</span><b>"+total+" ريال</b></div><button onclick=\"this.parentElement.style.display= none \" style= width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#eee;font-size:16px >إغلاق</button>";cp.style.display="block"};
+});
+</script>
