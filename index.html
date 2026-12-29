@@ -369,3 +369,25 @@ let msg="طلب جديد من متجر غدرة:\n"+lines.join("\n")+"\n\nالإ
 window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg),"_blank");
 },true);
 </script>
+<script>
+window.addEventListener('click',function(e){
+let b=e.target.closest('button,a');
+if(!b||!b.textContent.includes('واتساب'))return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+let items=[];
+for(let i=0;i<localStorage.length;i++){
+try{let v=JSON.parse(localStorage.getItem(localStorage.key(i)));
+if(Array.isArray(v))v.forEach(x=>{if(x&&(x.price||x.pr))items.push(x)});}catch(err){}
+}
+let g={},total=0;
+items.forEach(x=>{
+let name=x.name||x.n||'منتج';
+let price=+(x.price||x.pr||0);
+if(!g[name])g[name]={price:price,qty:0};
+g[name].qty++;total+=price;
+});
+let lines=Object.keys(g).map(n=>n+' × '+g[n].qty+' = '+(g[n].price*g[n].qty)+' ريال');
+let msg='طلب جديد من متجر غدرة:\n'+lines.join('\n')+'\nالمجموع: '+total+' ريال';
+window.open('https://wa.me/967776675575?text='+encodeURIComponent(msg),'_blank');
+},true);
+</script>
