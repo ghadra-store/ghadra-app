@@ -132,3 +132,20 @@ setTimeout(()=>e.target.textContent="أضف للسلة",1000);
 <script>
 setInterval(()=>{document.querySelectorAll("div").forEach(d=>{if(d.style.position=="fixed"&&d.textContent.includes("المجموع"))d.style.bottom="75px"})},500);
 </script>
+<script>
+let items=[];
+let orderBtn=document.createElement("button");
+orderBtn.textContent="اطلب عبر واتساب";
+orderBtn.style.cssText="position:fixed;bottom:135px;left:15px;right:15px;background:#25D366;color:#fff;border:0;padding:15px;border-radius:12px;font-size:18px;display:none;z-index:99";
+document.body.appendChild(orderBtn);
+document.addEventListener("click",e=>{
+if(e.target.textContent.trim()!="أضف للسلة")return;
+let lines=e.target.parentElement.innerText.split("\n");
+items.push(lines[0]+" - "+lines[1]);
+orderBtn.style.display="block";
+});
+orderBtn.onclick=()=>{
+let msg="طلب جديد من الموقع:\n"+items.join("\n");
+window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg));
+};
+</script>
