@@ -336,3 +336,14 @@ let msg="طلب جديد من متجر غدراء:\n"+lines.join("\n")+"\n\nال
 window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank")};
 });
 </script>
+<script>
+document.querySelectorAll("button,a").forEach(function(b){if(!b.textContent.includes("اطلب عبر واتساب"))return;
+b.onclick=function(e){e.preventDefault();
+let raw=[];for(let i=0;i<localStorage.length;i++){try{let v=JSON.parse(localStorage.getItem(localStorage.key(i)));if(Array.isArray(v))v.forEach(function(x){if(typeof x=="string"&&x.includes("ريال")&&x.includes("أضف"))raw.push(x)})}catch(err){}}
+let grouped={};raw.forEach(function(s){let price=+(s.match(/([\d,]+)\s*ريال/)||[])[1].replace(/,/g,"")||0;let name=s.split("-")[0].trim();let key=name+"|"+price;if(!grouped[key])grouped[key]={name:name,price:price,qty:0};grouped[key].qty++});
+let total=0;let lines=Object.values(grouped).map(function(x){let line=x.price*x.qty;total+=line;return "• "+x.name+" × "+x.qty+" = "+line+" ريال"});
+let num=(document.documentElement.innerHTML.match(/wa\.me\/(\d+)/)||[])[1]||"967776675575";
+let msg="طلب جديد من متجر غدراء:\n"+lines.join("\n")+"\n\nالإجمالي: "+total+" ريال";
+window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank")};
+});
+</script>
