@@ -165,7 +165,7 @@ if(e.target.textContent.includes("اطلب عبر"))
 items=items.map(s=>s.replace("ريالأضف للسلة","ريال"));
 },true);
 </script>
-<button onclick="openAdmin()" style="position:fixed;bottom:20px;left:20px;width:55px;height:55px;border-radius:50%;background:#c9a227;color:#000;font-size:30px;border:none;z-index:999">+</button>
+document.getElementById('adminBox').style.display='block'
 <div id="adminBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;padding:20px">
 <div style="background:#1a1a1a;color:#fff;padding:20px;border-radius:15px;max-width:400px;margin:60px auto">
 <h3>إضافة منتج</h3>
