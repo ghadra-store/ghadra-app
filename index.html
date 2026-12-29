@@ -113,3 +113,19 @@ box.scrollIntoView({behavior:"smooth"});
 };
 });
 </script>
+<script>
+let cart=[],total=0;
+let bar=document.createElement("div");
+bar.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:15px;text-align:center;font-size:18px;display:none;z-index:99";
+document.body.appendChild(bar);
+document.addEventListener("click",e=>{
+if(e.target.textContent.trim()!="أضف للسلة")return;
+let card=e.target.parentElement.textContent;
+let price=parseInt(card.match(/\d+/)[0]);
+cart.push(price);total+=price;
+bar.style.display="block";
+bar.textContent="🛒 السلة: "+cart.length+" منتج | المجموع: "+total+" ريال";
+e.target.textContent="تمت الإضافة ✓";
+setTimeout(()=>e.target.textContent="أضف للسلة",1000);
+});
+</script>
