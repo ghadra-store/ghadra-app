@@ -159,3 +159,9 @@ if(b.textContent.includes("اطلب عبر"))b.style.display="block";
 });
 },true);
 </script>
+<script>
+document.addEventListener("click",e=>{
+if(e.target.textContent.includes("اطلب عبر"))
+items=items.map(s=>s.replace("ريالأضف للسلة","ريال"));
+},true);
+</script>
