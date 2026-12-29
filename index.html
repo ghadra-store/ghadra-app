@@ -165,3 +165,29 @@ if(e.target.textContent.includes("اطلب عبر"))
 items=items.map(s=>s.replace("ريالأضف للسلة","ريال"));
 },true);
 </script>
+<button onclick="openAdmin()" style="position:fixed;bottom:20px;left:20px;width:55px;height:55px;border-radius:50%;background:#c9a227;color:#000;font-size:30px;border:none;z-index:999">+</button>
+<div id="adminBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;padding:20px">
+<div style="background:#1a1a1a;color:#fff;padding:20px;border-radius:15px;max-width:400px;margin:60px auto">
+<h3>إضافة منتج</h3>
+<input id="pName" placeholder="اسم المنتج" style="width:100%;padding:10px;margin:5px 0">
+<input id="pPrice" placeholder="السعر" style="width:100%;padding:10px;margin:5px 0">
+<select id="pCat" style="width:100%;padding:10px;margin:5px 0"></select>
+<input id="pImg" type="file" accept="image/*" style="width:100%;margin:10px 0">
+<button onclick="addProduct()" style="width:100%;padding:12px;background:#c9a227;border:none;font-weight:bold">إضافة</button>
+<button onclick="adminBox.style.display= none " style="width:100%;padding:10px;margin-top:8px">إغلاق</button>
+</div></div>
+<script>
+let grids=document.querySelectorAll( .grid );
+grids.forEach((g,i)=>{let t=g.closest( section )?.querySelector( h2,h3 )?.innerText|| قسم  +(i+1);pCat.innerHTML+=`<option value="${i}">${t}</option>`});
+function openAdmin(){if(prompt( كلمة السر )== 1234 )adminBox.style.display= block ;else alert( غلط )}
+function getP(){return JSON.parse(localStorage.getItem( ghadraP )|| [] )}
+function saveP(p){localStorage.setItem( ghadraP ,JSON.stringify(p));location.reload()}
+function addProduct(){let r=new FileReader();let f=pImg.files[0];
+let done=img=>{let p=getP();p.push({n:pName.value,pr:pPrice.value,c:pCat.value,img});saveP(p)};
+if(f){r.onload=()=>done(r.result);r.readAsDataURL(f)}else done(  )}
+getP().forEach((p,i)=>{if(!grids[p.c])return;let d=document.createElement( div );
+d.style.cssText= background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;padding:8px;text-align:center;position:relative;color:#fff ;
+d.innerHTML=`<button onclick="delP(${i})" style="position:absolute;top:5px;left:5px;background:red;color:#fff;border:none;border-radius:50%;width:25px;height:25px">×</button>${p.img?`<img src="${p.img}" style="width:100%;height:110px;object-fit:cover;border-radius:8px">`:  }<div>${p.n}</div><div style="color:#c9a227">${p.pr}</div>`;
+grids[p.c].appendChild(d)});
+function delP(i){if(confirm( حذف المنتج؟ )){let p=getP();p.splice(i,1);saveP(p)}}
+</script>
