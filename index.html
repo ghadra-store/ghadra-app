@@ -83,5 +83,8 @@ nav .active{color:#0a7a42;font-weight:bold}
 <div><span>❤️</span>المفضلة</div>
 <div><span>👤</span>حسابي</div>
 </nav>
-</body>
+</body><script>
+const m={baby:"1522771930-78848d9293e8",cloth:"1441984904996-e0b6ba687e04",abaya:"1594633312681-425c7b97ccd1",shoe:"1542291026-7eec264c27ff",perfume:"1541643600914-78b084683601",electron:"1498049794561-7780e7231661",toy:"1558060370-d644479cb6f7",kitchen:"1556911220-bff31c812dba",grocer:"1542838132-92c53300491e",spice:"1596040033229-a9821ebd058d",nut:"1508061253366-f7da158b6d46",rice:"1586201375761-83865001e31c",bean:"1515543904379-3d757afe72e4",date:"1593904308074-e1a8f0f4c48a",oil:"1474979266404-7eaacbcd87c5",canned:"1584267385494-9fdd9a71ad75",veget:"1540420773420-3366772f4999",juice:"1600271886742-f049cd451bba",candy:"1582058091505-f87a2e55a40f",clean:"1585421514738-01798e348b17",skin:"1556228720-195a672e8a03",handbag:"1584917865442-de89df76afd3",watch:"1524805444758-089113d48a6d",bedding:"1522771739844-6a9f6d5f14af",decor:"1586023492125-27b2c045efd7",appliance:"1556911220-e15b29be8c8f",smart:"1511707171634-5f897ff02aa9",school:"1456513080510-7bf3a84b82f8",makeup:"1596462502278-27bfdc403348",honey:"1587049352846-4a222e784d38",chicken:"1587593810167-a84920ea0781"};
+document.querySelectorAll(".cat img").forEach(i=>{for(let k in m)if(i.src.includes(k)){i.onerror=()=>i.src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400";i.src="https://images.unsplash.com/photo-"+m[k]+"?auto=format&fit=crop&w=400&q=80";break}});
+</script>
 </html>
