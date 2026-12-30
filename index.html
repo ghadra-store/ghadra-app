@@ -374,7 +374,11 @@ window.addEventListener('click',function(e){
 let b=e.target.closest('button,a');
 if(!b||!b.textContent.includes('واتساب'))return;
 e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-let items=JSON.parse(localStorage.getItem('cart')||'[]');
+let items=[];
+for(let i=0;i<localStorage.length;i++){
+try{let v=JSON.parse(localStorage.getItem(localStorage.key(i)));
+if(Array.isArray(v))v.forEach(x=>{if(x&&(x.price||x.pr))items.push(x)});}catch(err){}
+}
 let g={},total=0;
 items.forEach(x=>{
 let name=x.name||x.n||'منتج';
