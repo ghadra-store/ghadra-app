@@ -5,385 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مؤسسة غدرة التجارية</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f6f6f6;color:#222;padding-bottom:78px}
-header{background:linear-gradient(135deg,#07162e,#0b1f3a 55%,#12325e);color:#d4af37;padding:16px;border-bottom:3px solid #d4af37;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top h1{margin:0;font-size:28px}
-.icons{font-size:24px}
-header p{margin:6px 0 0}
+body{font-family:sans-serif;margin:0;background:#f6f6f6;color:#222;padding-bottom:150px}
+header{background:linear-gradient(135deg,#07162e,#12325e);color:#d4af37;padding:16px;border-bottom:3px solid #d4af37}
+header h1{margin:0;font-size:22px}
 main{padding:16px}
 .card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;box-sizing:border-box;font-size:16px}
-.banner{background:linear-gradient(135deg,#0b1f3a,#12325e);border:1px solid #d4af37;color:#d4af37;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;font-weight:bold}
+.banner{background:#0b1f3a;border:1px solid #d4af37;color:#d4af37;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat{background:linear-gradient(180deg,#ffffff,#f7f1dd);border:1px solid #e3cf8f;border-radius:14px;padding:14px 6px;text-align:center;color:#0b1f3a;box-shadow:0 2px 8px rgba(11,31,58,.08)}
-.cat img{width:100%;height:75px;object-fit:cover;border-radius:9px;display:block;margin-bottom:7px;background:#ddd}
-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;text-align:center}
-nav div span{display:block;font-size:22px}
-nav button.active{color:#a8842c;font-weight:bold}
+.cat{background:#fff;border:1px solid #e3cf8f;border-radius:14px;padding:18px 6px;text-align:center;color:#0b1f3a;cursor:pointer}
+.cat span{display:block;font-size:34px;margin-bottom:7px}
+.prod{background:#fff;padding:12px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prod img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.add{background:#0a7;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#bar{position:fixed;bottom:72px;left:0;right:0;background:#fff;padding:8px;display:flex;gap:8px;z-index:99;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+#bar button{flex:1;padding:12px;border:0;border-radius:12px;font-size:15px;cursor:pointer}
+#wa{background:#25D366;color:#fff}
+#clear{background:#c0392b;color:#fff}
+#plus{flex:none!important;width:48px;border-radius:50%!important;background:#c9a227;font-size:24px!important}
+nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#fff;display:flex;justify-content:space-around;align-items:center;z-index:100;box-shadow:0 -2px 10px rgba(0,0,0,.15);font-size:14px}
+nav button{border:0;background:none;font-size:14px;flex:1;cursor:pointer}
+#panel{display:none;position:fixed;bottom:150px;left:8px;right:8px;z-index:101;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:55vh;overflow:auto}
+#admin{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:102;padding:20px}
+#admin div{background:#1a1a1a;color:#fff;padding:20px;border-radius:15px;max-width:400px;margin:40px auto}
+#admin input,#admin select{width:100%;padding:10px;margin:5px 0;box-sizing:border-box}
 </style>
 </head>
 <body>
-<header>
-<div class="top">
-<img src="IMG-20261229-WA3071.jpg" style="width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.25),0 4px 10px rgba(0,0,0,.4)"><h1 style="font-size:20px;white-space:nowrap;flex:1;margin:0 10px;text-shadow:0 1px 2px rgba(0,0,0,.5)">مؤسسة غدره التجارية</h1>
-<div class="icons">🔔 🛒</div>
-</div>
-<p>التوصيل داخل صنعاء فقط</p>
-</header>
+<header><h1>مؤسسة غدرة التجارية</h1><p>التوصيل داخل صنعاء فقط</p></header>
 <main>
-<div class="card">
-<input type="search" placeholder="ابحث عن منتج">
-</div>
+<div class="card"><input id="search" type="search" placeholder="ابحث عن منتج"></div>
 <div class="banner">🚚 توصيل سريع داخل صنعاء</div>
-<div class="card">
-<h2>أقسام المؤسسة</h2>
-<div class="grid">
-<div class="cat"><img src="https://loremflickr.com/400/300/clothes?lock=1">ملابس</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/abaya?lock=2">عبايات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/shoes?lock=3">أحذية</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/perfume?lock=4">عطور</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/electronics?lock=5">إلكترونيات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/baby,clothes?lock=6">أطفال</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/toys?lock=7">ألعاب أطفال</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/kitchen?lock=8">أدوات المطبخ</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/groceries?lock=9">مواد غذائية</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/spices?lock=10">بهارات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/nuts?lock=11">مكسرات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/rice?lock=12">أرز ودقيق وسكر</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/beans?lock=13">بقوليات وحبوب</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/dates,fruit?lock=14">تمور</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/olive,oil?lock=15">زيوت وسمن</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/canned,food?lock=16">معلبات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/juice?lock=17">مشروبات وعصائر</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/candy?lock=18">حلويات وبسكويت</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/cleaning?lock=19">منظفات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/soap?lock=20">عناية شخصية</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/handbag?lock=21">حقائب</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/watch?lock=22">ساعات وإكسسوارات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/bedding?lock=23">مفروشات وبطانيات</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/home,decor?lock=24">أدوات منزلية</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/appliances?lock=25">أجهزة كهربائية</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/smartphone?lock=26">هواتف وملحقاتها</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/school,supplies?lock=27">قرطاسية ومستلزمات مدرسية</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/makeup?lock=28">مستحضرات تجميل</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/vegetables?lock=29">خضار وفواكه</div>
-<div class="cat"><img src="https://loremflickr.com/400/300/chicken,meat?lock=30">لحوم ودجاج مجمد</div>
-</div>
-</div>
-<div class="card">
-<h2>طرق الدفع</h2>
-<p>كاش عند الاستلام، جيب، موبايل موني، فلوسك، ون كاش، كاش، كريمي جوال</p>
-</div>
+<div class="card"><h2>أقسام المؤسسة</h2><div class="grid" id="cats"></div></div>
+<div id="box"></div>
+<div class="card"><h2>طرق الدفع</h2><p>كاش عند الاستلام، جيب، موبايل موني، فلوسك، ون كاش، كريمي جوال</p></div>
 </main>
+
+<div id="panel"></div>
+<div id="bar">
+<button id="wa">اطلب عبر واتساب</button>
+<button id="clear">🗑 تفريغ السلة</button>
+<button id="plus">+</button>
+</div>
 <nav>
-<div class="active"><span>🏠</span>الرئيسية</div>
-<div><span>🗂️</span>الأقسام</div>
-<div><span>🛒</span>السلة</div>
-<div><span>❤️</span>المفضلة</div>
-<div><span>👤</span>حسابي</div>
+<button onclick="goHome()">🏠<br>الرئيسية</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">📁<br>الأقسام</button>
+<button onclick="showCart()">🛒<br>السلة (<span id="count">0</span>)</button>
+<button onclick="showPanel('❤️ المفضلة','<br>ما في منتجات مفضلة بعد')">❤️<br>المفضلة</button>
+<button onclick="showPanel('👤 حسابي','<br><input placeholder=الاسم><br><br><input placeholder=رقم-الجوال>')">👤<br>حسابي</button>
 </nav>
-</body><script>
-document.querySelectorAll(".cat img").forEach(i=>{let d=document.createElement("div");d.textContent="+";d.style.cssText="height:90px;display:flex;align-items:center;justify-content:center;font-size:52px;color:#999;background:#eee;border-radius:10px;margin-bottom:6px";i.replaceWith(d)});
-</script><script>
-const m={baby:"1522771930-78848d9293e8",cloth:"1441984904996-e0b6ba687e04",abaya:"1594633312681-425c7b97ccd1",shoe:"1542291026-7eec264c27ff",perfume:"1541643600914-78b084683601",electron:"1498049794561-7780e7231661",toy:"1558060370-d644479cb6f7",kitchen:"1556911220-bff31c812dba",grocer:"1542838132-92c53300491e",spice:"1596040033229-a9821ebd058d",nut:"1508061253366-f7da158b6d46",rice:"1586201375761-83865001e31c",bean:"1515543904379-3d757afe72e4",date:"1593904308074-e1a8f0f4c48a",oil:"1474979266404-7eaacbcd87c5",canned:"1584267385494-9fdd9a71ad75",veget:"1540420773420-3366772f4999",juice:"1600271886742-f049cd451bba",candy:"1582058091505-f87a2e55a40f",clean:"1585421514738-01798e348b17",skin:"1556228720-195a672e8a03",handbag:"1584917865442-de89df76afd3",watch:"1524805444758-089113d48a6d",bedding:"1522771739844-6a9f6d5f14af",decor:"1586023492125-27b2c045efd7",appliance:"1556911220-e15b29be8c8f",smart:"1511707171634-5f897ff02aa9",school:"1456513080510-7bf3a84b82f8",makeup:"1596462502278-27bfdc403348",honey:"1587049352846-4a222e784d38",chicken:"1587593810167-a84920ea0781"};
-document.querySelectorAll(".cat img").forEach(i=>{for(let k in m)if(i.src.includes(k)){i.onerror=()=>i.src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400";i.src="https://images.unsplash.com/photo-"+m[k]+"?auto=format&fit=crop&w=400&q=80";break}});
-</script>
-</html><script>
-const fix={"عبايات":"https://commons.wikimedia.org/wiki/Special:FilePath/Abayapair.jpg?width=400","حقائب":"https://commons.wikimedia.org/wiki/Special:FilePath/Pink%20Birkin%20bag.jpg?width=400","عطور":"https://images.unsplash.com/photo-1541643600914-78b084683601?w=400","إلكترونيات":"https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=400","أطفال":"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400","عناية شخصية":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400","ساعات":"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400","أجهزة كهربائية":"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400","هواتف":"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","لحوم":"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400"};
-document.querySelectorAll(".cat").forEach(c=>{let t=c.textContent.trim();for(let k in fix)if(t==k||t.startsWith(k)){c.querySelector("img").src=fix[k];break}});
-</script>
-<script>
-let box=document.createElement("div");
-box.style.cssText="padding:15px";
-document.body.appendChild(box);
-let products={
-"عبايات":[["عباية سوداء",15000],["عباية ملونة",18000]],
-"عطور":[["عطر عود",8000],["عطر مسك",6000]],
-"هواتف":[["هاتف سامسونج",90000],["هاتف شاومي",70000]]
-};
-document.querySelectorAll(".cat").forEach(c=>{
-c.onclick=()=>{
-let name=c.textContent.replace("+","").trim();
-let list=products[name]||[["منتج تجريبي",1000]];
-box.innerHTML="<h2>"+name+"</h2>"+list.map(p=>
-"<div style= background:#fff;padding:12px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center ><span>"+p[0]+"<br><b>"+p[1]+" ريال</b></span><button style= background:#0a7;color:#fff;border:0;padding:10px 14px;border-radius:8px >أضف للسلة</button></div>"
-).join("");
-box.scrollIntoView({behavior:"smooth"});
-};
-});
-</script>
-<script>
-let cart=[],total=0;
-let bar=document.createElement("div");
-bar.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:15px;text-align:center;font-size:18px;display:none;z-index:99";
-document.body.appendChild(bar);
-document.addEventListener("click",e=>{
-if(e.target.textContent.trim()!="أضف للسلة")return;
-let card=e.target.parentElement.textContent;
-let price=parseInt(card.match(/\d+/)[0]);
-cart.push(price);total+=price;
-bar.style.display="block";
-bar.textContent="🛒 السلة: "+cart.length+" منتج | المجموع: "+total+" ريال";
-e.target.textContent="تمت الإضافة ✓";
-setTimeout(()=>e.target.textContent="أضف للسلة",1000);
-});
-</script>
-<script>
-setInterval(()=>{document.querySelectorAll("div").forEach(d=>{if(d.style.position=="fixed"&&d.textContent.includes("المجموع"))d.style.bottom="75px"})},500);
-</script>
-<script>
-let items=[];
-let orderBtn=document.createElement("button");
-orderBtn.textContent="اطلب عبر واتساب";
-orderBtn.style.cssText="position:fixed;bottom:135px;left:15px;right:15px;background:#25D366;color:#fff;border:0;padding:15px;border-radius:12px;font-size:18px;display:none;z-index:99";
-document.body.appendChild(orderBtn);
-document.addEventListener("click",e=>{
-if(e.target.textContent.trim()!="أضف للسلة")return;
-let lines=e.target.parentElement.innerText.split("\n");
-items.push(lines[0]+" - "+lines[1]);
-orderBtn.style.display="block";
-});
-orderBtn.onclick=()=>{
-let msg="طلب جديد من الموقع:\n"+items.join("\n");
-window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg));
-};
-</script>
-<script>
-document.addEventListener("click",e=>{
-if(e.target.textContent.trim()!="أضف للسلة")return;
-let lines=e.target.parentElement.innerText.split("\n");
-items.push(lines[0]+" - "+lines[1]);
-document.querySelectorAll("button").forEach(b=>{
-if(b.textContent.includes("اطلب عبر"))b.style.display="block";
-});
-},true);
-</script>
-<script>
-document.addEventListener("click",e=>{
-if(e.target.textContent.includes("اطلب عبر"))
-items=items.map(s=>s.replace("ريالأضف للسلة","ريال"));
-},true);
-</script>
-<button onclick="document.getElementById('adminBox').style.display='block'" style="position:fixed;bottom:110px;left:20px;width:55px;height:55px;border-radius:50%;background:#c9a227;color:#000;font-size:30px;border:none;z-index:999">+</button>
-<div id="adminBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;padding:20px">
-<div style="background:#1a1a1a;color:#fff;padding:20px;border-radius:15px;max-width:400px;margin:60px auto">
+
+<div id="admin"><div>
 <h3>إضافة منتج</h3>
-<input id="pName" placeholder="اسم المنتج" style="width:100%;padding:10px;margin:5px 0">
-<input id="pPrice" placeholder="السعر" style="width:100%;padding:10px;margin:5px 0">
-<select id="pCat" style="width:100%;padding:10px;margin:5px 0"></select>
-<input id="pImg" type="file" accept="image/*" style="width:100%;margin:10px 0">
-<button onclick="addProduct()" style="width:100%;padding:12px;background:#c9a227;border:none;font-weight:bold">إضافة</button>
-<button onclick="adminBox.style.display= none " style="width:100%;padding:10px;margin-top:8px">إغلاق</button>
+<input id="pName" placeholder="اسم المنتج">
+<input id="pPrice" type="number" placeholder="السعر">
+<select id="pCat"></select>
+<input id="pImg" type="file" accept="image/*">
+<button id="saveP" style="width:100%;padding:12px;background:#c9a227;border:0;font-weight:bold">إضافة</button>
+<button onclick="admin.style.display='none'" style="width:100%;padding:10px;margin-top:8px">إغلاق</button>
 </div></div>
+
 <script>
-let grids=document.querySelectorAll( .grid );
-grids.forEach((g,i)=>{let t=g.closest( section )?.querySelector( h2,h3 )?.innerText|| قسم  +(i+1);pCat.innerHTML+=`<option value="${i}">${t}</option>`});
-function openAdmin(){adminBox.style.display='block'}
-function getP(){return JSON.parse(localStorage.getItem( ghadraP )|| [] )}
-function saveP(p){localStorage.setItem( ghadraP ,JSON.stringify(p));location.reload()}
-function addProduct(){let r=new FileReader();let f=pImg.files[0];
-let done=img=>{let p=getP();p.push({n:pName.value,pr:pPrice.value,c:pCat.value,img});saveP(p)};
-if(f){r.onload=()=>done(r.result);r.readAsDataURL(f)}else done(  )}
-getP().forEach((p,i)=>{if(!grids[p.c])return;let d=document.createElement( div );
-d.style.cssText= background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;padding:8px;text-align:center;position:relative;color:#fff ;
-d.innerHTML=`<button onclick="delP(${i})" style="position:absolute;top:5px;left:5px;background:red;color:#fff;border:none;border-radius:50%;width:25px;height:25px">×</button>${p.img?`<img src="${p.img}" style="width:100%;height:110px;object-fit:cover;border-radius:8px">`:  }<div>${p.n}</div><div style="color:#c9a227">${p.pr}</div>`;
-grids[p.c].appendChild(d)});
-function delP(i){if(confirm( حذف المنتج؟ )){let p=getP();p.splice(i,1);saveP(p)}}
-</script><script>
-let G=document.querySelectorAll( .grid );
-let C=document.getElementById( pCat );
-C.innerHTML=  ;
-G.forEach(function(g,i){let s=g.closest( section );let t=s?s.querySelector( h2,h3 ):null;let o=document.createElement( option );o.value=i;o.textContent=t?t.innerText: قسم  +(i+1);C.appendChild(o)});
-function GP(){return JSON.parse(localStorage.getItem( ghadraP )|| [] )}
-function addProduct(){let f=document.getElementById( pImg ).files[0];let done=function(img){let p=GP();p.push({n:document.getElementById( pName ).value,pr:document.getElementById( pPrice ).value,c:+C.value,img:img});localStorage.setItem( ghadraP ,JSON.stringify(p));location.reload()};if(f){let r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(f)}else{done(  )}}
-document.querySelectorAll( #adminBox button ).forEach(function(b){if(b.textContent.trim()== إغلاق ){b.onclick=function(){document.getElementById( adminBox ).style.display= none }}});
-GP().forEach(function(p){if(!G[p.c])return;let d=document.createElement( div );d.style.cssText= background:#1a1a1a;border:1px solid #c9a227;border-radius:12px;padding:10px;text-align:center ;d.innerHTML= <img src=" +p.img+ " style="width:100%;border-radius:8px"><h3> +p.n+ </h3><p> +p.pr+  ريال</p><button>أضف للسلة</button> ;G[p.c].appendChild(d)});
-</script>
-<script>
-let G=document.querySelectorAll(".grid");
-let C=document.getElementById("pCat");
-C.innerHTML="";
-G.forEach(function(g,i){let s=g.closest("section");let t=s?s.querySelector("h2,h3"):null;let o=document.createElement("option");o.value=i;o.textContent=t?t.innerText:"قسم "+(i+1);C.appendChild(o)});
-function GP(){return JSON.parse(localStorage.getItem("ghadraP")||"[]")}
-function addProduct(){let f=document.getElementById("pImg").files[0];let done=function(img){let p=GP();p.push({n:document.getElementById("pName").value,pr:document.getElementById("pPrice").value,c:+C.value,img:img});localStorage.setItem("ghadraP",JSON.stringify(p));location.reload()};if(f){let r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(f)}else{done("")}}
-let B=document.querySelectorAll("#adminBox button");B[1].onclick=function(){document.getElementById("adminBox").style.display="none"};
-GP().forEach(function(p){if(!G[p.c])return;let d=document.createElement("div");let im=document.createElement("img");im.src=p.img;im.style.width="100%";let h=document.createElement("h3");h.textContent=p.n;let pr=document.createElement("p");pr.textContent=p.pr+" ريال";let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(im);d.appendChild(h);d.appendChild(pr);d.appendChild(bt);G[p.c].appendChild(d)});
-</script>
-<script>
-let Cats=document.querySelectorAll(".cat");
-let C2=document.getElementById("pCat");
-C2.innerHTML="";
-Cats.forEach(function(el,i){let o=document.createElement("option");o.value=i;o.textContent=el.textContent.trim();C2.appendChild(o)});
-function GP2(){return JSON.parse(localStorage.getItem("ghadraP2")||"[]")}
-function addProduct(){let f=document.getElementById("pImg").files[0];let done=function(img){let p=GP2();p.push({n:document.getElementById("pName").value,pr:document.getElementById("pPrice").value,c:+C2.value,cn:C2.options[C2.selectedIndex].textContent,img:img});localStorage.setItem("ghadraP2",JSON.stringify(p));location.reload()};if(f){let r=new FileReader();r.onload=function(){done(r.result)};r.readAsDataURL(f)}else{done("")}}
-let Grid=document.querySelector(".grid");
-GP2().forEach(function(p){let d=document.createElement("div");d.className="cat";let im=document.createElement("img");im.src=p.img;let h=document.createElement("div");h.textContent=p.n+" - "+p.cn;let pr=document.createElement("div");pr.textContent=p.pr+" ريال";let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(im);d.appendChild(h);d.appendChild(pr);d.appendChild(bt);Grid.appendChild(d)});
-</script>
-<script>
-document.querySelectorAll(".grid .cat").forEach(function(el){if(el.querySelector("button")){el.remove()}});
-document.querySelectorAll(".cat").forEach(function(c){c.onclick=function(){let name=c.textContent.trim();let list=(typeof products!=="undefined"&&products[name])?products[name].slice():[];GP2().forEach(function(p){if(p.cn==name){list.push([p.n,+p.pr,p.img])}});box.innerHTML="<h2>"+name+"</h2>";if(list.length==0){list=[["منتج تجريبي",1000,""]]}list.forEach(function(p){let d=document.createElement("div");d.style.cssText="background:#fff;color:#000;padding:12px;margin:8px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px";let s=document.createElement("span");s.textContent=p[0]+" - "+p[1]+" ريال";d.appendChild(s);if(p[2]){let im=document.createElement("img");im.src=p[2];im.style.width="60px";im.style.borderRadius="8px";d.appendChild(im)}let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(bt);box.appendChild(d)});box.scrollIntoView({behavior:"smooth"})}});
-</script>
-<script>
-document.querySelectorAll(".cat").forEach(function(c){c.onclick=function(){let name=c.textContent.trim();let list=(typeof products!=="undefined"&&products[name])?products[name].slice():[];GP2().forEach(function(p,idx){if(p.cn==name&&!list.some(function(x){return x[0]==p.n&&x[1]==+p.pr})){list.push([p.n,+p.pr,p.img,idx])}});box.innerHTML="<h2>"+name+"</h2>";if(list.length==0){list=[["منتج تجريبي",1000,""]]}list.forEach(function(p){let d=document.createElement("div");d.style.cssText="background:#fff;color:#000;padding:12px;margin:8px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px";let s=document.createElement("span");s.textContent=p[0]+" - "+p[1]+" ريال";d.appendChild(s);if(p[2]){let im=document.createElement("img");im.src=p[2];im.style.width="60px";im.style.borderRadius="8px";d.appendChild(im)}let bt=document.createElement("button");bt.textContent="أضف للسلة";d.appendChild(bt);if(p[3]!==undefined){let del=document.createElement("button");del.textContent="حذف";del.onclick=function(){let arr=GP2();arr.splice(p[3],1);localStorage.setItem("ghadraP2",JSON.stringify(arr));location.reload()};d.appendChild(del)}box.appendChild(d)});box.scrollIntoView({behavior:"smooth"})}});
-</script>
-<script>
-let cartBtn=document.createElement("button");cartBtn.style.cssText="position:fixed;bottom:18px;right:18px;z-index:9999;background:#000;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-size:16px;cursor:pointer";document.body.appendChild(cartBtn);
-let cartBox=document.createElement("div");cartBox.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:none;align-items:center;justify-content:center";document.body.appendChild(cartBox);
-function GC(){try{return JSON.parse(localStorage.getItem("ghadraCart"))||[]}catch(e){return[]}}
-function saveCart(c){localStorage.setItem("ghadraCart",JSON.stringify(c));cartBtn.textContent="🛒 السلة ("+c.length+")"}
-saveCart(GC());
-document.addEventListener('click',e=>{if(e.target.textContent=='أضف للسلة'){let t=e.target.parentElement,name=t.querySelector('h3').textContent,price=parseInt(t.querySelector('p').textContent.replace(/[^0-9]/g,''));let c=GC();c.push({name:name,price:price,n:name,pr:price});saveCart(c);updateCart();alert('تمت إضافة '+name+' للسلة')}});
-function showCart(){let c=GC();let total=0;let html="<div style=background:#fff;color:#000;width:90%;max-width:400px;border-radius:14px;padding:18px;max-height:85vh;overflow:auto><h2>🛒 السلة</h2>";if(c.length==0){html+="<p>السلة فاضية</p>"}c.forEach(function(p,i){total+=p.pr;html+="<div style=display:flex;justify-content:space-between;margin:10px 0><span>"+p.n+" - "+p.pr+" ريال</span><button data-del="+i+">حذف</button></div>"});html+="<hr><h3>المجموع: "+total+" ريال</h3><button id=waBtn style=width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:16px>إرسال الطلب واتساب</button><button id=closeCart style=width:100%;padding:12px;margin-top:8px;border-radius:10px>إغلاق</button></div>";cartBox.innerHTML=html;cartBox.style.display="flex";document.getElementById("closeCart").onclick=function(){cartBox.style.display="none"};cartBox.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){let arr=GC();arr.splice(+b.getAttribute("data-del"),1);saveCart(arr);showCart()}});document.getElementById("waBtn").onclick=function(){let arr=GC();if(arr.length==0){alert("السلة فاضية");return}let num=localStorage.getItem("ghadraWa");if(!num){num=prompt("اكتب رقم واتساب المتجر مع مفتاح الدولة بدون + مثال 9677xxxxxxxx");if(!num){return}localStorage.setItem("ghadraWa",num)}let msg="طلب جديد من متجر غدراء:%0A";let t=0;arr.forEach(function(p){msg+="- "+p.n+" : "+p.pr+" ريال%0A";t+=p.pr});msg+="المجموع: "+t+" ريال";window.open("https://wa.me/"+num+"?text="+msg)}}
-cartBtn.onclick=showCart;
-</script>
-<script>
-if(typeof cartBtn!=="undefined"){cartBtn.style.display="none"}
-document.querySelectorAll("a,button,div,span,li").forEach(function(el){if(el.textContent.trim()=="السلة"&&el.querySelectorAll("*").length<=2){el.style.cursor="pointer";el.onclick=function(){showCart()}}});
-</script>
-<script>
-let clearBtn=document.createElement("button");clearBtn.textContent="🗑 تفريغ السلة";clearBtn.style.cssText="position:fixed;bottom:150px;right:18px;z-index:9999;background:#c0392b;color:#fff;border:none;border-radius:30px;padding:10px 16px;font-size:15px;cursor:pointer";document.body.appendChild(clearBtn);
-clearBtn.onclick=function(){localStorage.removeItem("ghadraCart");if(typeof saveCart!=="undefined"){saveCart([])}["cart","basket","items","order","cartItems","myCart"].forEach(function(n){try{eval(n+".length=0")}catch(e){}});for(let i=localStorage.length-1;i>=0;i--){let k=localStorage.key(i);if(k&&k!=="ghadraP2"&&k!=="ghadraWa"&&(k.toLowerCase().includes("cart")||k.includes("سلة"))){localStorage.removeItem(k)}}document.querySelectorAll("div,span,p").forEach(function(el){if(el.children.length==0&&(el.textContent.includes("المجموع")||el.textContent.includes("منتج"))){el.textContent=el.textContent.replace(/[0-9]+/g,"0")}});alert("تم تفريغ السلة")};
-document.querySelectorAll("button").forEach(function(b){if(b.textContent.trim()=="+"){b.style.bottom="90px";b.style.touchAction="none";let drag=false,moved=false,sx=0,sy=0,ox=0,oy=0;b.addEventListener("pointerdown",function(e){drag=true;moved=false;sx=e.clientX;sy=e.clientY;let r=b.getBoundingClientRect();ox=r.left;oy=r.top;b.setPointerCapture(e.pointerId)});b.addEventListener("pointermove",function(e){if(!drag){return}let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6){moved=true}b.style.left=(ox+dx)+"px";b.style.top=(oy+dy)+"px";b.style.right="auto";b.style.bottom="auto"});b.addEventListener("pointerup",function(){drag=false});b.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true)}});
-</script>
-<script>
-if(typeof clearBtn!=="undefined"){clearBtn.style.bottom="215px"}
-document.querySelectorAll("button,div,span,a").forEach(function(b){if(b.textContent.trim()=="+"&&b.children.length==0){b.style.position="fixed";b.style.left="18px";b.style.bottom="160px";b.style.top="auto";b.style.right="auto";b.style.zIndex="9999";b.style.touchAction="none";let drag=false,moved=false,sx=0,sy=0,ox=0,oy=0;b.addEventListener("pointerdown",function(e){drag=true;moved=false;sx=e.clientX;sy=e.clientY;let r=b.getBoundingClientRect();ox=r.left;oy=r.top});b.addEventListener("pointermove",function(e){if(!drag){return}let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6){moved=true}b.style.left=(ox+dx)+"px";b.style.top=(oy+dy)+"px";b.style.bottom="auto"});b.addEventListener("pointerup",function(){drag=false});b.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true)}});
-</script>
-<script>
-let bottomBar=document.createElement("div");bottomBar.style.cssText="position:fixed;bottom:74px;left:8px;right:8px;z-index:9999;display:flex;gap:8px;align-items:center";document.body.appendChild(bottomBar);
-let plusEls=[];document.querySelectorAll("button,div,span,a").forEach(function(el){if(el.textContent.trim()=="+"&&el.children.length==0&&el.offsetWidth>0){plusEls.push(el)}});plusEls.sort(function(a,b){return b.offsetWidth-a.offsetWidth});let mainPlus=plusEls[0];plusEls.forEach(function(el,i){if(i>0){el.style.display="none"}});
-document.querySelectorAll("button,a,div").forEach(function(el){if(el.textContent.trim().includes("اطلب عبر واتساب")&&el.children.length==0){el.style.cssText="flex:2;padding:12px;background:#25D366;color:#fff;border:none;border-radius:12px;font-size:16px;cursor:pointer";bottomBar.appendChild(el)}});
-if(typeof clearBtn!=="undefined"){clearBtn.style.cssText="flex:1;padding:12px;background:#c0392b;color:#fff;border:none;border-radius:12px;font-size:15px;cursor:pointer";bottomBar.appendChild(clearBtn)}
-if(mainPlus){mainPlus.style.cssText="width:48px;height:48px;flex:none;border-radius:50%;background:#c9a227;color:#000;border:none;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center";bottomBar.appendChild(mainPlus)}
-</script>
-<script>
-let navBar=null;document.querySelectorAll("div,nav,footer").forEach(function(el){let t=el.textContent;if(t.includes("الرئيسية")&&t.includes("حسابي")&&t.includes("المفضلة")){if(!navBar||el.offsetHeight<navBar.offsetHeight){navBar=el}}});
-if(navBar&&typeof bottomBar!=="undefined"){navBar.style.flexWrap="wrap";navBar.style.height="auto";bottomBar.style.cssText="position:static;flex-basis:100%;width:100%;display:flex;gap:8px;align-items:center;padding:6px 8px 10px;box-sizing:border-box";navBar.appendChild(bottomBar);bottomBar.querySelectorAll("button").forEach(function(b){b.style.padding="8px";b.style.fontSize="14px"})}
-</script>
-<script>
-let orderBar=null;document.querySelectorAll("div,section,footer").forEach(function(el){if(el.textContent.includes("مجموع الطلب")&&el.offsetHeight>0){if(!orderBar||el.offsetHeight<orderBar.offsetHeight){orderBar=el}}});
-if(orderBar){orderBar.style.cssText="position:fixed;bottom:152px;left:8px;right:8px;z-index:
-<script>
-setInterval(function(){let orderBar=null;document.querySelectorAll("div,section,footer").forEach(function(el){if(el.textContent.includes("مجموع الطلب")){if(!orderBar||el.textContent.length<orderBar.textContent.length){orderBar=el}}});if(orderBar){orderBar.style.cssText="display:block;position:fixed;bottom:152px;left:8px;right:8px;z-index:9998;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2);box-sizing:border-box"}},500);
-</script>
-<script>
-let panel=document.createElement("div");panel.style.cssText="display:none;position:fixed;bottom:152px;left:8px;right:8px;z-index:9997;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:55vh;overflow:auto;font-size:17px";document.body.appendChild(panel);
-function showPanel(html){panel.innerHTML=html+'<button onclick="this.parentElement.style.display=\'none\'" style="width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#eee;font-size:16px">إغلاق</button>';panel.style.display="block"}
-document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length>12)return;
-if(t.includes("السلة")){el.onclick=function(){let bar=null;document.querySelectorAll("div,section").forEach(function(e){if(e.textContent.includes("مجموع الطلب")&&(!bar||e.textContent.length<bar.textContent.length))bar=e});showPanel("<b>🛒 السلة</b><br><br>"+(bar?bar.textContent.trim():"السلة فاضية"))}}
-if(t.includes("الأقسام")){el.onclick=function(){showPanel("<b>📁 الأقسام</b><br><br>ألعاب أطفال");window.scrollTo({top:0,behavior:"smooth"})}}
-if(t.includes("المفضلة")){el.onclick=function(){showPanel("<b>❤️ المفضلة</b><br><br>ما في منتجات مفضلة بعد")}}
-if(t.includes("حسابي")){el.onclick=function(){showPanel("<b>👤 حسابي</b><br><br><input id=accName placeholder='الاسم' style='width:100%;padding:10px;margin-bottom:8px;box-sizing:border-box'><input id=accPhone placeholder='رقم الجوال' style='width:100%;padding:10px;box-sizing:border-box'>")}}
-if(t.includes("الرئيسية")){el.onclick=function(){panel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})}}
+const WA="967776675575";
+const cats=[["👕","ملابس"],["🧕","عبايات"],["👟","أحذية"],["🌸","عطور"],["📱","إلكترونيات"],["👶","أطفال"],["🧸","ألعاب أطفال"],["🍳","أدوات المطبخ"],["🛒","مواد غذائية"],["🌶️","بهارات"],["🥜","مكسرات"],["🍚","أرز ودقيق وسكر"],["🫘","بقوليات وحبوب"],["🌴","تمور"],["🫒","زيوت وسمن"],["🥫","معلبات"],["🧃","مشروبات وعصائر"],["🍬","حلويات وبسكويت"],["🧴","منظفات"],["🧼","عناية شخصية"],["👜","حقائب"],["⌚","ساعات وإكسسوارات"],["🛏️","مفروشات وبطانيات"],["🏠","أدوات منزلية"],["🔌","أجهزة كهربائية"],["📲","هواتف وملحقاتها"],["✏️","قرطاسية"],["💄","مستحضرات تجميل"],["🥦","خضار وفواكه"],["🍗","لحوم ودجاج مجمد"]];
+const base={"عبايات":[["عباية سوداء",15000,""],["عباية ملونة",18000,""]],"عطور":[["عطر عود",8000,""],["عطر مسك",6000,""]],"هواتف وملحقاتها":[["هاتف سامسونج",90000,""],["هاتف شاومي",70000,""]]};
+
+const getCart=()=>JSON.parse(localStorage.getItem("ghadraCart")||"[]");
+const setCart=c=>{localStorage.setItem("ghadraCart",JSON.stringify(c));count.textContent=c.reduce((s,x)=>s+x.qty,0)};
+const getP=()=>JSON.parse(localStorage.getItem("ghadraP2")||"[]");
+
+cats.forEach(c=>{
+  let d=document.createElement("div");d.className="cat";
+  d.innerHTML="<span>"+c[0]+"</span>"+c[1];
+  d.onclick=()=>openCat(c[1]);
+  document.getElementById("cats").appendChild(d);
+  let o=document.createElement("option");o.textContent=c[1];pCat.appendChild(o);
 });
+
+function openCat(name){
+  let list=(base[name]||[]).slice();
+  getP().forEach((p,i)=>{if(p.cn==name)list.push([p.n,+p.pr,p.img,i])});
+  if(!list.length)list=[["منتج تجريبي",1000,""]];
+  box.innerHTML="<h2>"+name+"</h2>";
+  list.forEach(p=>{
+    let d=document.createElement("div");d.className="prod";
+    d.innerHTML=(p[2]?'<img src="'+p[2]+'">':"")+"<span>"+p[0]+"<br><b>"+p[1]+" ريال</b></span>";
+    let b=document.createElement("button");b.className="add";b.textContent="أضف للسلة";
+    b.onclick=()=>{
+      let c=getCart(),f=c.find(x=>x.name==p[0]&&x.price==p[1]);
+      if(f)f.qty++;else c.push({name:p[0],price:p[1],qty:1});
+      setCart(c);b.textContent="تمت الإضافة ✓";
+      setTimeout(()=>b.textContent="أضف للسلة",1000);
+    };
+    d.appendChild(b);
+    if(p[3]!==undefined){
+      let del=document.createElement("button");del.textContent="حذف";
+      del.onclick=()=>{let a=getP();a.splice(p[3],1);localStorage.setItem("ghadraP2",JSON.stringify(a));openCat(name)};
+      d.appendChild(del);
+    }
+    box.appendChild(d);
+  });
+  box.scrollIntoView({behavior:"smooth"});
+}
+
+function showPanel(t,b){
+  panel.innerHTML="<b>"+t+"</b>"+b+'<button onclick="panel.style.display=\'none\'" style="width:100%;margin-top:12px;padding:10px;border:0;border-radius:10px;background:#eee">إغلاق</button>';
+  panel.style.display="block";
+}
+function showCart(){
+  let c=getCart(),total=0,rows="";
+  c.forEach((x,i)=>{total+=x.price*x.qty;rows+="<div style='display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee'><span>"+x.name+" × "+x.qty+"</span><b>"+(x.price*x.qty)+" ريال</b><button onclick='delItem("+i+")'>حذف</button></div>"});
+  showPanel("🛒 السلة",(rows||"<br>السلة فاضية")+"<div style='display:flex;justify-content:space-between;padding-top:12px;font-size:19px'><span>المجموع</span><b>"+total+" ريال</b></div>");
+}
+function delItem(i){let c=getCart();c.splice(i,1);setCart(c);showCart()}
+function goHome(){panel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
+
+clear.onclick=()=>{setCart([]);alert("تم تفريغ السلة")};
+wa.onclick=()=>{
+  let c=getCart();
+  if(!c.length){alert("السلة فاضية");return}
+  let total=0;
+  let lines=c.map(x=>{total+=x.price*x.qty;return "• "+x.name+" × "+x.qty+" = "+(x.price*x.qty)+" ريال"});
+  let msg="طلب جديد من متجر غدرة:\n"+lines.join("\n")+"\n\nالمجموع: "+total+" ريال";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+};
+plus.onclick=()=>admin.style.display="block";
+saveP.onclick=()=>{
+  let f=pImg.files[0];
+  let done=img=>{
+    let a=getP();
+    a.push({n:pName.value,pr:pPrice.value,cn:pCat.value,img:img});
+    localStorage.setItem("ghadraP2",JSON.stringify(a));
+    admin.style.display="none";openCat(pCat.value);
+  };
+  if(f){let r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}else done("");
+};
+setCart(getCart());
 </script>
-<script>
-document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length>12||!t.includes("الأقسام"))return;
-el.onclick=function(){let cats=[];document.querySelectorAll("button,div,span").forEach(function(e){let c=e.textContent.trim();if(c.length>1&&c.length<20&&e.children.length==0&&!cats.includes(c)&&!["الرئيسية","الأقسام","السلة","المفضلة","حسابي"].some(function(x){return c.includes(x)})&&!c.includes("أضف")&&!c.includes("ر.ي"))cats.push(c)});
-let panel=document.querySelector("body>div[style*='9997']");if(!panel)return;
-panel.innerHTML="<b>📁 الأقسام</b><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px'>"+cats.slice(0,10).map(function(c){return "<button style='padding:16px;border:none;border-radius:12px;background:#f3e8ff;font-size:16px'>"+c+"</button>"}).join("")+"</div><button onclick=\"this.parentElement.style.display='none'\" style='width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#eee;font-size:16px'>إغلاق</button>";panel.style.display="block"};
-});
-</script>
-<script>
-setInterval(function(){
-document.querySelectorAll("div,nav,footer").forEach(function(el){let t=el.textContent;
-if(t.includes("الرئيسية")&&t.includes("حسابي")&&el.offsetHeight>40&&el.offsetHeight<120){el.style.bottom="0px";el.style.zIndex="9999"}
-if(t.includes("اطلب عبر واتساب")&&t.includes("تفريغ السلة")&&el.offsetHeight>40&&el.offsetHeight<90){el.style.position="fixed";el.style.bottom="78px";el.style.left="0";el.style.right="0";el.style.zIndex="9998";el.style.background="#fff";el.style.padding="6px";el.style.boxSizing="border-box"}
-if(t.includes("المجموع:")&&t.includes("منتج")&&el.offsetHeight>30&&el.offsetHeight<80){el.style.position="fixed";el.style.bottom="142px";el.style.left="0";el.style.right="0";el.style.zIndex="9997"}
-});
-},500);
-</script>
-<script>
-setInterval(function(){document.querySelectorAll("div").forEach(function(el){if(el.textContent.includes("المجموع:")&&el.textContent.includes("منتج")&&el.offsetHeight>30&&el.offsetHeight<80)el.style.display="none"})},500);
-let cp=document.createElement("div");cp.style.cssText="display:none;position:fixed;bottom:150px;left:8px;right:8px;z-index:10000;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:55vh;overflow:auto;font-size:17px";document.body.appendChild(cp);
-document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length>12||!t.includes("السلة"))return;
-el.onclick=function(){let cart=[];try{cart=JSON.parse(localStorage.getItem("ghadraCart")||"[]")}catch(e){}
-let items=Array.isArray(cart)?cart:Object.values(cart);let total=0;
-let rows=items.map(function(i){let name=i.name||i.title||i.product||"منتج";let price=+i.price||0;let qty=+i.qty||+i.quantity||+i.count||1;total+=price*qty;return "<div style= display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee ><span>"+name+" × "+qty+"</span><b>"+(price*qty)+" ريال</b></div>"}).join("");
-cp.innerHTML="<b>🛒 السلة</b><br>"+(rows||"<br>السلة فاضية")+"<div style= display:flex;justify-content:space-between;padding-top:12px;font-size:19px ><span>المجموع</span><b>"+total+" ريال</b></div><button onclick=\"this.parentElement.style.display= none \" style= width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#eee;font-size:16px >إغلاق</button>";cp.style.display="block"};
-});
-</script>
-<script>
-setInterval(function(){document.querySelectorAll("div,nav,footer").forEach(function(el){let t=el.textContent;if(t.includes("الرئيسية")&&t.includes("الأقسام")&&t.includes("حسابي")&&el.offsetHeight<130){el.style.display="flex";el.style.visibility="visible";el.style.position="fixed";el.style.bottom="0";el.style.left="0";el.style.right="0";el.style.zIndex="10001";el.style.background="#fff"}})},500);
-</script>
-<script>
-let myNav=document.createElement("div");myNav.style.cssText="position:fixed;bottom:0;left:0;right:0;height:72px;background:#fff;z-index:10002;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -2px 10px rgba(0,0,0,.15);font-size:14px";
-[["🏠","الرئيسية"],["📁","الأقسام"],["🛒","السلة"],["❤️","المفضلة"],["👤","حسابي"]].forEach(function(x){let b=document.createElement("button");b.innerHTML=x[0]+"<br>"+x[1];b.style.cssText="border:none;background:none;font-size:14px;flex:1";b.onclick=function(){if(x[1]=="الرئيسية"){window.scrollTo({top:0,behavior:"smooth"});return}document.querySelectorAll("div,button,a,span").forEach(function(el){let t=el.textContent.trim();if(t.length<=12&&t.includes(x[1])&&el!==b&&!myNav.contains(el))el.click()})};myNav.appendChild(b)});
-document.body.appendChild(myNav);
-</script>
-<script>
-let onePanel=document.createElement("div");onePanel.style.cssText="display:none;position:fixed;bottom:150px;left:8px;right:8px;z-index:10003;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.25);max-height:48vh;overflow:auto;font-size:17px";document.body.appendChild(onePanel);
-function openPanel(title,body){document.querySelectorAll("body>div").forEach(function(d){if(d!==onePanel&&(d.style.zIndex=="9997"||d.style.zIndex=="10000"))d.style.display="none"});onePanel.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center'><b>"+title+"</b><button onclick=\"this.closest('div').parentElement.style.display='none'\" style='border:none;background:#eee;border-radius:50%;width:34px;height:34px;font-size:17px'>✕</button></div>"+body;onePanel.style.display="block"}
-document.querySelectorAll("button").forEach(function(b){let t=b.textContent;
-if(t.includes("الأقسام"))b.onclick=function(){let cats=[...document.querySelectorAll(".cat")].map(function(c){return c.textContent.trim()}).filter(Boolean);openPanel("📁 الأقسام","<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px'>"+[...new Set(cats)].map(function(c){return "<button style='padding:16px;border:none;border-radius:12px;background:#f3e8ff;font-size:16px'>"+c+"</button>"}).join("")+"</div>")};
-if(t.includes("السلة")&&!t.includes("تفريغ"))b.onclick=function(){let total="0";document.querySelectorAll("div").forEach(function(el){let m=el.textContent.match(/المجموع:?\s*([\d,]+)/);if(m&&el.textContent.includes("منتج"))total=m[1]});openPanel("🛒 السلة","<div style='display:flex;justify-content:space-between;padding-top:14px;font-size:19px'><span>المجموع</span><b>"+total+" ريال</b></div>")};
-if(t.includes("المفضلة"))b.onclick=function(){openPanel("❤️ المفضلة","<br>ما في منتجات مفضلة بعد")};
-if(t.includes("حسابي"))b.onclick=function(){openPanel("👤 حسابي","<br><input placeholder='الاسم' style='width:100%;padding:10px;margin-bottom:8px;box-sizing:border-box'><input placeholder='رقم الجوال' style='width:100%;padding:10px;box-sizing:border-box'>")};
-if(t.includes("الرئيسية"))b.onclick=function(){onePanel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
-});
-</script>
-<script>
-setInterval(function(){document.querySelectorAll("div").forEach(function(el){let t=el.textContent;if(t.includes("اطلب عبر واتساب")&&t.includes("تفريغ السلة")&&el.offsetHeight>40&&el.offsetHeight<90){el.style.bottom="70px";el.style.padding="2px 6px"}})},500);
-</script>
-<script>
-document.querySelectorAll("button,a").forEach(function(b){if(!b.textContent.includes("اطلب عبر واتساب"))return;
-b.onclick=function(e){e.preventDefault();
-let items=[];for(let i=0;i<localStorage.length;i++){try{let v=JSON.parse(localStorage.getItem(localStorage.key(i)));if(Array.isArray(v))v.forEach(function(x){if(x&&typeof x=="object"&&x.price)items.push(x)})}catch(err){}}
-let total=0;let lines=items.map(function(x){let qty=+x.qty||+x.quantity||+x.count||1;let line=(+x.price)*qty;total+=line;return "• "+(x.name||x.title||"منتج")+" × "+qty+" = "+line+" ريال"});
-let num=(document.documentElement.innerHTML.match(/wa\.me\/(\d+)/)||[])[1]||"";
-let msg="طلب جديد من متجر غدراء:\n"+lines.join("\n")+"\n\nالإجمالي: "+total+" ريال";
-window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank")};
-});
-</script>
-<script>
-document.querySelectorAll("button,a").forEach(function(b){if(!b.textContent.includes("اطلب عبر واتساب"))return;
-b.onclick=function(e){e.preventDefault();
-let raw=[];for(let i=0;i<localStorage.length;i++){try{let v=JSON.parse(localStorage.getItem(localStorage.key(i)));if(Array.isArray(v))v.forEach(function(x){if(typeof x=="string"&&x.includes("ريال")&&x.includes("أضف"))raw.push(x)})}catch(err){}}
-let grouped={};raw.forEach(function(s){let price=+(s.match(/([\d,]+)\s*ريال/)||[])[1].replace(/,/g,"")||0;let name=s.split("-")[0].trim();let key=name+"|"+price;if(!grouped[key])grouped[key]={name:name,price:price,qty:0};grouped[key].qty++});
-let total=0;let lines=Object.values(grouped).map(function(x){let line=x.price*x.qty;total+=line;return "• "+x.name+" × "+x.qty+" = "+line+" ريال"});
-let num=(document.documentElement.innerHTML.match(/wa\.me\/(\d+)/)||[])[1]||"967776675575";
-let msg="طلب جديد من متجر غدراء:\n"+lines.join("\n")+"\n\nالإجمالي: "+total+" ريال";
-window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank")};
-});
-</script>
-<script>
-document.querySelectorAll("button,a").forEach(function(b){if(!b.textContent.includes("اطلب عبر واتساب"))return;
-b.onclick=function(e){e.preventDefault();
-let raw=[];try{if(typeof cart!=="undefined"&&Array.isArray(cart))raw=cart.slice()}catch(err){}
-if(!raw.length){for(let i=0;i<localStorage.length;i++){try{let v=JSON.parse(localStorage.getItem(localStorage.key(i)));if(Array.isArray(v))v.forEach(function(x){if(typeof x=="string"&&x.includes("ريال"))raw.push(x)})}catch(err){}}}
-alert("لقينا بالسلة: "+raw.length);
-let grouped={};raw.forEach(function(s){s=String(s);let price=+((s.match(/([\d,]+)\s*ريال/)||[])[1]||"0").replace(/,/g,"");let name=s.split("-")[0].trim();let key=name+"|"+price;if(!grouped[key])grouped[key]={name:name,price:price,qty:0};grouped[key].qty++});
-let total=0;let lines=Object.values(grouped).map(function(x){let line=x.price*x.qty;total+=line;return "• "+x.name+" × "+x.qty+" = "+line+" ريال"});
-let msg="طلب جديد من متجر غدراء:\n"+lines.join("\n")+"\n\nالإجمالي: "+total+" ريال";
-window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg),"_blank")};
-});
-</script>
-<script>
-document.addEventListener("click",function(e){let b=e.target.closest("button,a,div");if(!b||!b.textContent.includes("اطلب عبر واتساب"))return;e.preventDefault();e.stopPropagation();
-let raw=[];try{if(typeof cart!=="undefined"&&Array.isArray(cart))raw=cart.slice()}catch(err){}
-                                              alert(JSON.stringify(raw[0]));
-let grouped={};raw.forEach(function(s){s=String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)});let nums=s.match(/[\d,]+/g)||[];let price=+(nums[0]||"0").replace(/,/g,"");let name=s.replace(/[\d,]+/g,"").replace(/ريال/g,"").replace(/أضف للسلة/g,"").replace(/[-•]/g," ").replace(/\s+/g," ").trim()||"منتج";let key=name+"|"+price;if(!grouped[key])grouped[key]={name:name,price:price,qty:0};grouped[key].qty++});
-let total=0;let lines=Object.values(grouped).map(function(x){let line=x.price*x.qty;total+=line;return "• "+x.name+" × "+x.qty+" = "+line+" ريال"});
-let msg="طلب جديد من متجر غدرة:\n"+lines.join("\n")+"\n\nالإجمالي: "+total+" ريال";
-window.open("https://wa.me/967776675575?text="+encodeURIComponent(msg),"_blank");
-},true);
-</script>
-<script>
-window.addEventListener('click',function(e){
-let b=e.target.closest('button,a');
-if(!b||!b.textContent.includes('واتساب'))return;
-e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-let items=JSON.parse(localStorage.getItem('ghadraCart')||'[]');
-let g={},total=0;
-items.forEach(x=>{
-let name=x.name||x.n||'منتج';
-let price=+(x.price||x.pr||0);
-if(!g[name])g[name]={price:price,qty:0};
-g[name].qty++;total+=price;
-});
-let lines=Object.keys(g).map(n=>n+' × '+g[n].qty+' = '+(g[n].price*g[n].qty)+' ريال');
-let msg='طلب جديد من متجر غدرة:\n'+lines.join('\n')+'\nالمجموع: '+total+' ريال';
-window.open('https://wa.me/967776675575?text='+encodeURIComponent(msg),'_blank');
-},true);
-</script>
+</body>
+</html>
