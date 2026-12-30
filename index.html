@@ -81,6 +81,9 @@ nav button:nth-child(3){flex:0 0 56px;width:56px;height:56px;justify-content:cen
 body{padding-bottom:150px}
   nav button:nth-child(3){background:#fff!important;color:#0b3d2e!important;border:3px solid #e8c766;box-shadow:0 4px 14px rgba(0,0,0,.18)}
   nav button:nth-child(3){width:66px;height:66px;flex-basis:66px;font-size:11px!important;line-height:1.15;gap:0;padding:2px}
+  nav button:nth-child(3){position:relative;overflow:visible;font-size:22px!important}
+nav button:nth-child(3) span:first-of-type{font-size:11px;line-height:1}
+#count{position:absolute;top:-4px;inset-inline-end:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#c0392b;color:#fff;font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -112,7 +115,7 @@ body{padding-bottom:150px}
 <nav>
 <button onclick="goHome()">🏠<br>الرئيسية</button>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})">📁<br>الأقسام</button>
-<button onclick="showCart()">🛒<br>السلة (<span id="count">0</span>)</button>
+<button onclick="showCart()">🛒<span>السلة</span><span id="count">0</span></button>
 <button onclick="showFav()">❤️<br>المفضلة</button>
 <button onclick="showPanel('👤 حسابي','<br><input placeholder=الاسم><br><br><input placeholder=رقم-الجوال>')">👤<br>حسابي</button>
 </nav>
