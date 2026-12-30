@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<h1><span id="logo"></span> مؤسسة غدرة التجارية</h1>
+<title>مؤسسة غدرة التجارية</title>
 <style>
 body{font-family:sans-serif;margin:0;background:#f6f6f6;color:#222;padding-bottom:150px}
 header{background:linear-gradient(135deg,#07162e,#12325e);color:#d4af37;padding:16px;border-bottom:3px solid #d4af37}
@@ -32,14 +32,24 @@ nav button{border:0;background:none;font-size:14px;flex:1;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>مؤسسة غدرة التجارية</h1><p>التوصيل داخل صنعاء فقط</p></header>
+<header>
+<h1><span id="logo"></span>مؤسسة غدرة التجارية</h1>
+<p>ملابس رجالي • نسائي • ولادي • بناتي • مواليد</p>
+</header>
 <main>
 <div class="card"><input id="search" type="search" placeholder="ابحث عن منتج"></div>
 <div class="banner">🚚 توصيل سريع داخل صنعاء</div>
 <div class="card"><h2>أقسام المؤسسة</h2><div class="grid" id="cats"></div></div>
 <div id="box"></div>
-<div class="card"><h2>طرق الدفع</h2><p>كاش عند الاستلام، جيب، موبايل موني، فلوسك، ون كاش، كريمي جوال</p></div>
-</main>
+<div class="card"><h2>💳 طرق الدفع</h2>
+<div style="display:flex;gap:10px;justify-content:space-around;text-align:center">
+<div><span class="pay" data-n="جيب"></span><div>جيب</div></div>
+<div><span class="pay" data-n="موبايل موني"></span><div>موبايل موني</div></div>
+<div><span class="pay" data-n="فلوسك"></span><div>فلوسك</div></div>
+<div><span class="pay" data-n="ون كاش"></span><div>ون كاش</div></div>
+<div><span class="pay" data-n="كريمي"></span><div>كريمي</div></div>
+</div>
+<p style="text-align:center">🚚 الشحن لجميع المحافظات</p></div>
 
 <div id="panel"></div>
 <div id="bar">
@@ -114,7 +124,34 @@ function renderCats(){
   });
 }
 renderCats();
-
+function loadLogo(){
+  let s=localStorage.getItem("ghadraLogo");
+  logo.innerHTML=s?"<img src='"+s+"' onclick='pickLogo()' style='width:55px;height:55px;object-fit:cover;border-radius:50%;vertical-align:middle;cursor:pointer'> <span onclick='delLogo()' style='cursor:pointer;font-size:18px'>×</span>":"<span onclick='pickLogo()' style='display:inline-block;width:45px;height:45px;line-height:45px;text-align:center;border:2px dashed #d4af37;border-radius:50%;cursor:pointer;vertical-align:middle'>+</span>";
+}
+function delLogo(){localStorage.removeItem("ghadraLogo");loadLogo()}
+function pickLogo(){
+  let inp=document.createElement("input");
+  inp.type="file";inp.accept="image/*";
+  inp.onchange=()=>{
+    let f=inp.files[0];if(!f)return;
+    let r=new FileReader();
+    r.onload=()=>{
+      let im=new Image();
+      im.onload=()=>{
+        let cv=document.createElement("canvas");
+        let s=Math.min(1,400/im.width);
+        cv.width=im.width*s;cv.height=im.height*s;
+        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+        try{localStorage.setItem("ghadraLogo",cv.toDataURL("image/jpeg",0.8))}catch(e){alert("الصورة كبيرة")}
+        loadLogo();
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+loadLogo();
 function openCat(name){
   let list=(base[name]||[]).slice();
   getP().forEach((p,i)=>{if(p.cn==name)list.push([p.n,+p.pr,p.img,i])});
