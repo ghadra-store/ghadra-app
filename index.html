@@ -84,8 +84,8 @@ const getCart=()=>JSON.parse(localStorage.getItem("ghadraCart")||"[]");
 const setCart=c=>{localStorage.setItem("ghadraCart",JSON.stringify(c));count.textContent=c.reduce((s,x)=>s+x.qty,0)};
 const getP=()=>JSON.parse(localStorage.getItem("ghadraP2")||"[]");
 
-let mainCats=[["👕","ملابس"],["👟","أحذية"],["🌸","عطور"],["📱","إلكترونيات"]];
-let subCats=[["👔","ملابس رجالي"],["👗","ملابس نسائي"],["🧒","ملابس أطفال"],["👦","ملابس ولادي"],["👧","ملابس بناتي"]];
+let mainCats=[["👕","ملابس"],["🧕","عبايات"],["👟","أحذية"],["🌸","عطور"],["📱","إلكترونيات"],["🧸","ألعاب أطفال"],["🍳","أدوات المطبخ"],["🛒","مواد غذائية"],["🌶️","بهارات"],["🥜","مكسرات"],["🍚","أرز ودقيق وسكر"],["🫘","بقوليات وحبوب"],["🌴","تمور"],["🫒","زيوت وسمن"],["🥫","معلبات"],["🧃","مشروبات وعصائر"],["🍬","حلويات وبسكويت"],["🧼","منظفات"],["🧴","عناية شخصية"],["👜","حقائب"],["⌚","ساعات وإكسسوارات"],["🛏️","مفروشات وبطانيات"],["🏠","أدوات منزلية"],["🔌","أجهزة كهربائية"],["✏️","قرطاسية ومستلزمات مدرسية"],["💄","مستحضرات تجميل"],["🥦","خضار وفواكه"],["🍗","لحوم ودجاج مجمد"]];
+let subCats=[["👔","ملابس رجالي"],["👗","ملابس نسائي"],["👦","ملابس ولادي"],["👧","ملابس بناتي"],["👶","ملابس مواليد"]];
 function renderList(list,fn){
   let g=document.getElementById("cats");g.innerHTML="";
   let imgs=JSON.parse(localStorage.getItem("ghadraCatImg")||"{}");
@@ -134,7 +134,7 @@ function renderSubs(){
   b.onclick=renderCats;
   document.getElementById("cats").prepend(b);
 }
-cats.concat([["👦","ملابس ولادي"],["👧","ملابس بناتي"]]).forEach(c=>{
+mainCats.slice(1).concat(subCats).forEach(c=>{
   let o=document.createElement("option");o.textContent=c[1];pCat.appendChild(o);
 });
 renderCats();
