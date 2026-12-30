@@ -422,5 +422,48 @@ delete i.dataset.ok;
 img.src=URL.createObjectURL(f);
 },true);
 </script>
+<script>
+(function(){
+function S(){return String.fromCharCode.apply(null,arguments)}
+var flag=S(103,104,115,109,97,108,108);
+if(localStorage.getItem(flag))return;
+var D=S(100,97,116,97,58);
+var keys=[];
+for(var a=0;a<localStorage.length;a++)keys.push(localStorage.key(a));
+var jobs=[];
+keys.forEach(function(k){
+if(k==flag)return;
+var v=localStorage.getItem(k)||S();
+var i=0;
+while(true){
+var p=v.indexOf(D,i);if(p<0)break;
+var e=v.indexOf(S(34),p);if(e<0)e=v.length;
+var seg=v.slice(p,e);
+if(seg.length>25000)jobs.push({k:k,seg:seg});
+i=e;
+}
+});
+if(!jobs.length){localStorage.setItem(flag,S(49));return}
+var n=0;
+function next(){
+if(n>=jobs.length){localStorage.setItem(flag,S(49));location.reload();return}
+var j=jobs[n++];
+var img=new Image();
+img.onload=function(){
+var c=document.createElement(S(99,97,110,118,97,115));
+var s=Math.min(1,300/img.width);
+c.width=img.width*s;c.height=img.height*s;
+c.getContext(S(50,100)).drawImage(img,0,0,c.width,c.height);
+var small=c.toDataURL(S(105,109,97,103,101,47,106,112,101,103),0.5);
+var v=localStorage.getItem(j.k);
+if(v)localStorage.setItem(j.k,v.split(j.seg).join(small));
+next();
+};
+img.onerror=next;
+img.src=j.seg;
+}
+next();
+})();
+</script>
 </body>
 </html>
