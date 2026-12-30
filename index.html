@@ -569,5 +569,22 @@ fetch(SB+"/rest/v1/store_data?id=eq.main&select=data",{headers:{"apikey":SK}})
 }).catch(function(){});
 })();
 </script>
+<script>
+(function(){
+if(location.search.indexOf("admin")>=0)return;
+var p=document.getElementById("plus");if(p)p.style.display="none";
+window.pickLogo=function(){};window.pickPay=function(){};window.delLogo=function(){};
+document.addEventListener("click",function(e){
+var cat=e.target.closest?e.target.closest(".cat"):null;
+if(cat&&e.target!==cat.lastElementChild){
+e.preventDefault();e.stopPropagation();
+cat.lastElementChild.click();return;
+}
+if(e.target.closest&&(e.target.closest(".pay")||e.target.closest("#logo"))){
+e.preventDefault();e.stopPropagation();
+}
+},true);
+})();
+</script>
 </body>
 </html>
