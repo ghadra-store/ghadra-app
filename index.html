@@ -501,5 +501,39 @@ if(t){e.preventDefault();}
 },true);
 })();
 </script>
+<script>
+(function(){
+var SB="https://jkyktwjckyxwbuoobptd.supabase.co";
+var SK="sb_publishable_bsyZjwpKe8qtOPSgM67eLA_LckoCZMx";
+var KEYS=["ghadraP2","ghadraCatImg","ghadraLogo","ghadraPayImg"];
+var oSet=localStorage.setItem.bind(localStorage);
+var oRem=localStorage.removeItem.bind(localStorage);
+var timer=null;
+function toast(t){var d=document.getElementById("syncMsg");if(!d){d=document.createElement("div");d.id="syncMsg";d.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;z-index:9999;font-size:14px";document.body.appendChild(d)}d.textContent=t;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(function(){d.style.display="none"},2500)}
+function push(){
+ var data={};KEYS.forEach(function(k){data[k]=localStorage.getItem(k)});
+ fetch(SB+"/rest/v1/store_data?on_conflict=id",{method:"POST",headers:{"apikey":SK,"Authorization":"Bearer "+SK,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates"},body:JSON.stringify({id:"main",data:data,updated_at:new Date().toISOString()})})
+ .then(function(r){toast(r.ok?"تم الحفظ أونلاين ✅":"فشل الحفظ أونلاين ❌")})
+ .catch(function(){toast("فشل الحفظ، تأكد من النت ❌")});
+}
+localStorage.setItem=function(k,v){oSet(k,v);if(KEYS.indexOf(k)>=0){clearTimeout(timer);timer=setTimeout(push,800)}};
+localStorage.removeItem=function(k){oRem(k);if(KEYS.indexOf(k)>=0){clearTimeout(timer);timer=setTimeout(push,800)}};
+fetch(SB+"/rest/v1/store_data?id=eq.main&select=data",{headers:{"apikey":SK,"Authorization":"Bearer "+SK}})
+.then(function(r){return r.json()})
+.then(function(rows){
+ if(rows&&rows.length&&rows[0].data){
+  var changed=false;
+  KEYS.forEach(function(k){
+   var rv=rows[0].data[k];
+   if(rv!==undefined&&rv!==localStorage.getItem(k)){if(rv===null)oRem(k);else oSet(k,rv);changed=true}
+  });
+  if(changed)location.reload();
+ }else if(location.search.indexOf("admin")>=0){
+  var has=KEYS.some(function(k){var v=localStorage.getItem(k);return v&&v!=="[]"&&v!=="{}"});
+  if(has)push();
+ }
+}).catch(function(){});
+})();
+</script>
 </body>
 </html>
