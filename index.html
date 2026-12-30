@@ -130,16 +130,36 @@ wa.onclick=()=>{
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 };
 plus.onclick=()=>admin.style.display="block";
+الصق هذا بداله بالضبط:
 saveP.onclick=()=>{
+  if(!pName.value||!pPrice.value){alert("اكتب اسم المنتج والسعر");return}
   let f=pImg.files[0];
   let done=img=>{
-    let a=getP();
-    a.push({n:pName.value,pr:pPrice.value,cn:pCat.value,img:img});
-    localStorage.setItem("ghadraP2",JSON.stringify(a));
-    admin.style.display="none";openCat(pCat.value);
+    try{
+      let a=getP();
+      a.push({n:pName.value,pr:pPrice.value,cn:pCat.value,img:img});
+      localStorage.setItem("ghadraP2",JSON.stringify(a));
+      admin.style.display="none";
+      openCat(pCat.value);
+      alert("تمت إضافة المنتج");
+    }catch(e){alert("الصورة كبيرة، جرّب صورة أصغر")}
   };
-  if(f){let r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}else done("");
+  if(!f){done("");return}
+  let r=new FileReader();
+  r.onload=()=>{
+    let im=new Image();
+    im.onload=()=>{
+      let cv=document.createElement("canvas");
+      let s=Math.min(1,600/im.width);
+      cv.width=im.width*s;cv.height=im.height*s;
+      cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+      done(cv.toDataURL("image/jpeg",0.7));
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
 };
+بعد اللصق اضغط *Commit changes* وقول لي تم.
 setCart(getCart());
 </script>
 </body>
