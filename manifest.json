@@ -1,0 +1,11 @@
+{
+  "name": "مؤسسة غدرة",
+  "short_name": "غدرة",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#03402d",
+  "theme_color": "#03402d",
+  "icons": [
+    { "src": "IMG-20261231-WA0228.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
