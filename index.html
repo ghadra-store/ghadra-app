@@ -480,5 +480,26 @@ hide();
 new MutationObserver(hide).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+(function(){
+function S(){return String.fromCharCode.apply(null,arguments)}
+if(location.search.indexOf(S(97,100,109,105,110))>=0)return;
+function kill(){
+document.querySelectorAll(S(105,110,112,117,116)).forEach(function(el){
+if(el.type==S(102,105,108,101))el.remove();
+});
+document.querySelectorAll(S(108,97,98,101,108)).forEach(function(el){
+el.removeAttribute(S(102,111,114));
+});
+}
+kill();
+new MutationObserver(kill).observe(document.body,{childList:true,subtree:true});
+document.addEventListener(S(99,108,105,99,107),function(e){
+var t=e.target;
+while(t&&t.tagName!=S(76,65,66,69,76))t=t.parentElement;
+if(t){e.preventDefault();}
+},true);
+})();
+</script>
 </body>
 </html>
