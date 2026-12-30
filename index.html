@@ -84,10 +84,12 @@ const getCart=()=>JSON.parse(localStorage.getItem("ghadraCart")||"[]");
 const setCart=c=>{localStorage.setItem("ghadraCart",JSON.stringify(c));count.textContent=c.reduce((s,x)=>s+x.qty,0)};
 const getP=()=>JSON.parse(localStorage.getItem("ghadraP2")||"[]");
 
-function renderCats(){
+let mainCats=[["👕","ملابس"],["👟","أحذية"],["🌸","عطور"],["📱","إلكترونيات"]];
+let subCats=[["👔","ملابس رجالي"],["👗","ملابس نسائي"],["🧒","ملابس أطفال"],["👦","ملابس ولادي"],["👧","ملابس بناتي"]];
+function renderList(list,fn){
   let g=document.getElementById("cats");g.innerHTML="";
   let imgs=JSON.parse(localStorage.getItem("ghadraCatImg")||"{}");
-  cats.forEach(c=>{
+  list.forEach(c=>{
     let d=document.createElement("div");d.className="cat";
     let top=document.createElement("div");
     top.innerHTML=imgs[c[1]]?"<img src='"+imgs[c[1]]+"' style='width:100%;height:80px;object-fit:cover;border-radius:10px'>":"<span style='font-size:32px'>+</span>";
@@ -108,7 +110,7 @@ function renderCats(){
             let o=JSON.parse(localStorage.getItem("ghadraCatImg")||"{}");
             o[c[1]]=cv.toDataURL("image/jpeg",0.7);
             try{localStorage.setItem("ghadraCatImg",JSON.stringify(o))}catch(err){alert("الصورة كبيرة")}
-            renderCats();
+            renderList(list,fn);
           };
           im.src=r.result;
         };
@@ -117,12 +119,24 @@ function renderCats(){
       inp.click();
     };
     let nm=document.createElement("div");nm.textContent=c[1];
-    nm.onclick=()=>openCat(c[1]);
+    nm.onclick=()=>fn(c);
     d.appendChild(top);d.appendChild(nm);
     g.appendChild(d);
-    let o=document.createElement("option");o.textContent=c[1];pCat.appendChild(o);
   });
 }
+function renderCats(){
+  renderList(mainCats,c=>c[1]=="ملابس"?renderSubs():openCat(c[1]));
+}
+function renderSubs(){
+  renderList(subCats,c=>openCat(c[1]));
+  let b=document.createElement("div");b.className="cat";
+  b.innerHTML="<div style='font-size:32px'>↩</div><div>رجوع</div>";
+  b.onclick=renderCats;
+  document.getElementById("cats").prepend(b);
+}
+cats.concat([["👦","ملابس ولادي"],["👧","ملابس بناتي"]]).forEach(c=>{
+  let o=document.createElement("option");o.textContent=c[1];pCat.appendChild(o);
+});
 renderCats();
 function loadLogo(){
   let s=localStorage.getItem("ghadraLogo");
