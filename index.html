@@ -152,6 +152,39 @@ function pickLogo(){
   inp.click();
 }
 loadLogo();
+  function loadPay(){
+  let o=JSON.parse(localStorage.getItem("ghadraPayImg")||"{}");
+  document.querySelectorAll(".pay").forEach(el=>{
+    let n=el.dataset.n;
+    el.innerHTML=o[n]?"<img src='"+o[n]+"' style='width:55px;height:55px;object-fit:contain;border-radius:12px;cursor:pointer'>":"<span style='display:inline-block;width:55px;height:55px;line-height:55px;border:2px dashed #d4af37;border-radius:12px;font-size:24px;cursor:pointer'>+</span>";
+    el.onclick=()=>pickPay(n);
+  });
+}
+function pickPay(n){
+  let inp=document.createElement("input");
+  inp.type="file";inp.accept="image/*";
+  inp.onchange=()=>{
+    let f=inp.files[0];if(!f)return;
+    let r=new FileReader();
+    r.onload=()=>{
+      let im=new Image();
+      im.onload=()=>{
+        let cv=document.createElement("canvas");
+        let s=Math.min(1,400/im.width);
+        cv.width=im.width*s;cv.height=im.height*s;
+        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+        let o=JSON.parse(localStorage.getItem("ghadraPayImg")||"{}");
+        o[n]=cv.toDataURL("image/png");
+        try{localStorage.setItem("ghadraPayImg",JSON.stringify(o))}catch(e){alert("الصورة كبيرة")}
+        loadPay();
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+loadPay();
 function openCat(name){
   let list=(base[name]||[]).slice();
   getP().forEach((p,i)=>{if(p.cn==name)list.push([p.n,+p.pr,p.img,i])});
