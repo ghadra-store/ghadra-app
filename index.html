@@ -51,7 +51,7 @@ nav button{border:0;background:none;font-size:14px;flex:1;cursor:pointer}
 <button onclick="goHome()">🏠<br>الرئيسية</button>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})">📁<br>الأقسام</button>
 <button onclick="showCart()">🛒<br>السلة (<span id="count">0</span>)</button>
-<button onclick="showPanel('❤️ المفضلة','<br>ما في منتجات مفضلة بعد')">❤️<br>المفضلة</button>
+<button onclick="showFav()">❤️<br>المفضلة</button>
 <button onclick="showPanel('👤 حسابي','<br><input placeholder=الاسم><br><br><input placeholder=رقم-الجوال>')">👤<br>حسابي</button>
 </nav>
 
@@ -98,6 +98,14 @@ function openCat(name){
       setTimeout(()=>b.textContent="أضف للسلة",1000);
     };
     d.appendChild(b);
+        let fav=document.createElement("button");fav.textContent="❤️";
+    fav.onclick=()=>{
+      let a=JSON.parse(localStorage.getItem("ghadraFav")||"[]");
+      if(!a.some(x=>x.name==p[0]&&x.price==p[1]))a.push({name:p[0],price:p[1],img:p[2]||""});
+      localStorage.setItem("ghadraFav",JSON.stringify(a));
+      alert("انضاف للمفضلة ❤️");
+    };
+    d.appendChild(fav);
         if(p[3]!==undefined){
       let ed=document.createElement("button");ed.textContent="تعديل";
             ed.onclick=()=>{
@@ -143,6 +151,21 @@ function openCat(name){
 function showPanel(t,b){
   panel.innerHTML="<b>"+t+"</b>"+b+'<button onclick="panel.style.display=\'none\'" style="width:100%;margin-top:12px;padding:10px;border:0;border-radius:10px;background:#eee">إغلاق</button>';
   panel.style.display="block";
+}
+  function showFav(){
+  let a=JSON.parse(localStorage.getItem("ghadraFav")||"[]");
+  let rows=a.map((x,i)=>"<div style='display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee'>"+(x.img?"<img src='"+x.img+"' style='width:50px;height:50px;object-fit:cover;border-radius:8px'>":"")+"<span>"+x.name+"<br><b>"+x.price+" ريال</b></span><button onclick='favCart("+i+")'>أضف للسلة</button><button onclick='delFav("+i+")'>حذف</button></div>").join("");
+  showPanel("❤️ المفضلة",rows||"<br>ما في منتجات مفضلة بعد");
+}
+function favCart(i){
+  let a=JSON.parse(localStorage.getItem("ghadraFav")||"[]");
+  let c=getCart(),f=c.find(x=>x.name==a[i].name&&x.price==a[i].price);
+  if(f)f.qty++;else c.push({name:a[i].name,price:a[i].price,qty:1});
+  setCart(c);alert("انضاف للسلة");
+}
+function delFav(i){
+  let a=JSON.parse(localStorage.getItem("ghadraFav")||"[]");
+  a.splice(i,1);localStorage.setItem("ghadraFav",JSON.stringify(a));showFav();
 }
 function showCart(){
   let c=getCart(),total=0,rows="";
