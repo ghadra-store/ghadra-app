@@ -98,7 +98,16 @@ function openCat(name){
       setTimeout(()=>b.textContent="أضف للسلة",1000);
     };
     d.appendChild(b);
-    if(p[3]!==undefined){
+        if(p[3]!==undefined){
+      let ed=document.createElement("button");ed.textContent="تعديل";
+      ed.onclick=()=>{
+        let a=getP();
+        let n=prompt("اسم المنتج",a[p[3]].n);if(n===null)return;
+        let pr=prompt("السعر",a[p[3]].pr);if(pr===null)return;
+        a[p[3]].n=n;a[p[3]].pr=pr;
+        localStorage.setItem("ghadraP2",JSON.stringify(a));openCat(name);
+      };
+      d.appendChild(ed);
       let del=document.createElement("button");del.textContent="حذف";
       del.onclick=()=>{let a=getP();a.splice(p[3],1);localStorage.setItem("ghadraP2",JSON.stringify(a));openCat(name)};
       d.appendChild(del);
@@ -130,7 +139,6 @@ wa.onclick=()=>{
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 };
 plus.onclick=()=>admin.style.display="block";
-الصق هذا بداله بالضبط:
 saveP.onclick=()=>{
   if(!pName.value||!pPrice.value){alert("اكتب اسم المنتج والسعر");return}
   let f=pImg.files[0];
@@ -148,6 +156,7 @@ saveP.onclick=()=>{
   let r=new FileReader();
   r.onload=()=>{
     let im=new Image();
+        im.onerror=()=>{alert("ما قدرت أقرأ الصورة، جرّب صورة ثانية")};
     im.onload=()=>{
       let cv=document.createElement("canvas");
       let s=Math.min(1,600/im.width);
@@ -159,7 +168,6 @@ saveP.onclick=()=>{
   };
   r.readAsDataURL(f);
 };
-بعد اللصق اضغط *Commit changes* وقول لي تم.
 setCart(getCart());
 </script>
 </body>
