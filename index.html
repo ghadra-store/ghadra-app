@@ -407,7 +407,7 @@ e.stopImmediatePropagation();e.preventDefault();
 var img=new Image();
 img.onload=function(){
 var c=document.createElement(String.fromCharCode(99,97,110,118,97,115));
-var s=Math.min(1,500/img.width);
+var s=Math.min(1,300/img.width);
 c.width=img.width*s;c.height=img.height*s;
 c.getContext(String.fromCharCode(50,100)).drawImage(img,0,0,c.width,c.height);
 c.toBlob(function(b){
@@ -417,7 +417,7 @@ var dt=new DataTransfer();dt.items.add(nf);
 i.files=dt.files;i.dataset.ok=1;
 i.dispatchEvent(new Event(String.fromCharCode(99,104,97,110,103,101),{bubbles:true}));
 delete i.dataset.ok;
-},String.fromCharCode(105,109,97,103,101,47,106,112,101,103),0.6);
+},String.fromCharCode(105,109,97,103,101,47,106,112,101,103),0.45);
 };
 img.src=URL.createObjectURL(f);
 },true);
