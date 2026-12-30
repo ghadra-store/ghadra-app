@@ -67,20 +67,53 @@ nav button{border:0;background:none;font-size:14px;flex:1;cursor:pointer}
 
 <script>
 const WA="967776675575";
-const cats=[["👕","ملابس"],["🧕","عبايات"],["👟","أحذية"],["🌸","عطور"],["📱","إلكترونيات"],["👶","أطفال"],["🧸","ألعاب أطفال"],["🍳","أدوات المطبخ"],["🛒","مواد غذائية"],["🌶️","بهارات"],["🥜","مكسرات"],["🍚","أرز ودقيق وسكر"],["🫘","بقوليات وحبوب"],["🌴","تمور"],["🫒","زيوت وسمن"],["🥫","معلبات"],["🧃","مشروبات وعصائر"],["🍬","حلويات وبسكويت"],["🧴","منظفات"],["🧼","عناية شخصية"],["👜","حقائب"],["⌚","ساعات وإكسسوارات"],["🛏️","مفروشات وبطانيات"],["🏠","أدوات منزلية"],["🔌","أجهزة كهربائية"],["📲","هواتف وملحقاتها"],["✏️","قرطاسية"],["💄","مستحضرات تجميل"],["🥦","خضار وفواكه"],["🍗","لحوم ودجاج مجمد"]];
+const cats=[["+","ملابس رجالي"],["+","ملابس نسائي"],["+","أحذية"],["+","عطور"],["+","إلكترونيات"],["+","ملابس أطفال"],["+","ألعاب أطفال"],["+","أدوات المطبخ"],["+","مواد غذائية"],["","بهارات"],["+","مكسرات"],["+","أرز ودقيق وسكر"],["+","بقوليات وحبوب"],["+","تمور"],["+","زيوت وسمن"],["+","معلبات"],["+","مشروبات وعصائر"],["+","حلويات وبسكويت"],["+","منظفات"],["+","عناية شخصية"],["+","حقائب"],["+","ساعات وإكسسوارات"],["+","مفروشات وبطانيات"],["+","أدوات منزلية"],["+","أجهزة كهربائية"],["+","هواتف وملحقاتها"],["+","قرطاسية"],["+","مستحضرات تجميل"],["+","خضار وفواكه"],["+","لحوم ودجاج مجمد"]];
 const base={"عبايات":[["عباية سوداء",15000,""],["عباية ملونة",18000,""]],"عطور":[["عطر عود",8000,""],["عطر مسك",6000,""]],"هواتف وملحقاتها":[["هاتف سامسونج",90000,""],["هاتف شاومي",70000,""]]};
 
 const getCart=()=>JSON.parse(localStorage.getItem("ghadraCart")||"[]");
 const setCart=c=>{localStorage.setItem("ghadraCart",JSON.stringify(c));count.textContent=c.reduce((s,x)=>s+x.qty,0)};
 const getP=()=>JSON.parse(localStorage.getItem("ghadraP2")||"[]");
 
-cats.forEach(c=>{
-  let d=document.createElement("div");d.className="cat";
-  d.innerHTML="<span>"+c[0]+"</span>"+c[1];
-  d.onclick=()=>openCat(c[1]);
-  document.getElementById("cats").appendChild(d);
-  let o=document.createElement("option");o.textContent=c[1];pCat.appendChild(o);
-});
+function renderCats(){
+  let g=document.getElementById("cats");g.innerHTML="";
+  let imgs=JSON.parse(localStorage.getItem("ghadraCatImg")||"{}");
+  cats.forEach(c=>{
+    let d=document.createElement("div");d.className="cat";
+    let top=document.createElement("div");
+    top.innerHTML=imgs[c[1]]?"<img src='"+imgs[c[1]]+"' style='width:100%;height:80px;object-fit:cover;border-radius:10px'>":"<span style='font-size:32px'>+</span>";
+    top.onclick=e=>{
+      e.stopPropagation();
+      let inp=document.createElement("input");
+      inp.type="file";inp.accept="image/*";
+      inp.onchange=()=>{
+        let f=inp.files[0];if(!f)return;
+        let r=new FileReader();
+        r.onload=()=>{
+          let im=new Image();
+          im.onload=()=>{
+            let cv=document.createElement("canvas");
+            let s=Math.min(1,600/im.width);
+            cv.width=im.width*s;cv.height=im.height*s;
+            cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+            let o=JSON.parse(localStorage.getItem("ghadraCatImg")||"{}");
+            o[c[1]]=cv.toDataURL("image/jpeg",0.7);
+            try{localStorage.setItem("ghadraCatImg",JSON.stringify(o))}catch(err){alert("الصورة كبيرة")}
+            renderCats();
+          };
+          im.src=r.result;
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+    };
+    let nm=document.createElement("div");nm.textContent=c[1];
+    nm.onclick=()=>openCat(c[1]);
+    d.appendChild(top);d.appendChild(nm);
+    g.appendChild(d);
+    let o=document.createElement("option");o.textContent=c[1];pCat.appendChild(o);
+  });
+}
+renderCats();
 
 function openCat(name){
   let list=(base[name]||[]).slice();
