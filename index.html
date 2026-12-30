@@ -100,12 +100,35 @@ function openCat(name){
     d.appendChild(b);
         if(p[3]!==undefined){
       let ed=document.createElement("button");ed.textContent="تعديل";
-      ed.onclick=()=>{
+            ed.onclick=()=>{
         let a=getP();
         let n=prompt("اسم المنتج",a[p[3]].n);if(n===null)return;
         let pr=prompt("السعر",a[p[3]].pr);if(pr===null)return;
         a[p[3]].n=n;a[p[3]].pr=pr;
-        localStorage.setItem("ghadraP2",JSON.stringify(a));openCat(name);
+        localStorage.setItem("ghadraP2",JSON.stringify(a));
+        let inp=document.createElement("input");
+        inp.type="file";inp.accept="image/*";
+        inp.onchange=()=>{
+          let f=inp.files[0];if(!f){openCat(name);return}
+          let r=new FileReader();
+          r.onload=()=>{
+            let im=new Image();
+            im.onerror=()=>alert("ما قدرت أقرأ الصورة");
+            im.onload=()=>{
+              let cv=document.createElement("canvas");
+              let s=Math.min(1,600/im.width);
+              cv.width=im.width*s;cv.height=im.height*s;
+              cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+              let a2=getP();a2[p[3]].img=cv.toDataURL("image/jpeg",0.7);
+              try{localStorage.setItem("ghadraP2",JSON.stringify(a2))}catch(e){alert("الصورة كبيرة")}
+              openCat(name);
+            };
+            im.src=r.result;
+          };
+          r.readAsDataURL(f);
+        };
+        inp.click();
+        openCat(name);
       };
       d.appendChild(ed);
       let del=document.createElement("button");del.textContent="حذف";
