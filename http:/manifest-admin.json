@@ -1,0 +1,18 @@
+{
+  "name": "إدارة غدراء",
+  "short_name": "إدارة غدراء",
+  "id": "./admin.html",
+  "start_url": "./?admin=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "IMG-20261231-WA0220.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
