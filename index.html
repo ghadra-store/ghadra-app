@@ -593,5 +593,61 @@ e.preventDefault();e.stopPropagation();
 },true);
 })();
 </script>
+<script>
+const FB_KEY="AIzaSyDqx5QZxD7SVpnSA9OcKLv7snoZgHvDvwE";
+const FB_DB="https://firestore.googleapis.com/v1/projects/gadra-store/databases/(default)/documents";
+let FB_TOKEN=localStorage.getItem("fb_admin_token")||"";
+async function fbLogin(){
+  if(FB_TOKEN) return true;
+  const p=prompt("كلمة سر الأدمن:");
+  if(!p) return false;
+  const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"admin@ghadra.store",password:p,returnSecureToken:true})});
+  const d=await r.json();
+  if(!d.idToken){alert("كلمة السر غلط");return false;}
+  FB_TOKEN=d.idToken;localStorage.setItem("fb_admin_token",FB_TOKEN);return true;
+}
+async function fbWallets(){
+  const r=await fetch(FB_DB+"/wallets");const d=await r.json();
+  return (d.documents||[]).map(x=>({id:x.name.split("/").pop(),name:x.fields?.name?.stringValue||"",number:x.fields?.number?.stringValue||""}));
+}
+async function showWallets(){
+  if(!await fbLogin())return;
+  let box=document.getElementById("walletBox");
+  if(!box){box=document.createElement("div");box.id="walletBox";box.style.cssText="position:fixed;inset:0;background:#fff;z-index:99999;overflow:auto;padding:20px;direction:rtl;font-family:sans-serif";document.body.appendChild(box);}
+  const list=await fbWallets();
+  box.innerHTML=`<button onclick="document.getElementById( walletBox ).remove()" style="float:left;font-size:22px">✕</button>
+  <h2>💳 المحافظ</h2>
+  <input id="wName" placeholder="اسم المحفظة" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <input id="wNum" placeholder="رقم المحفظة" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <button onclick="addWallet()" style="width:100%;padding:14px;background:#16a34a;color:#fff;border:0;border-radius:10px;font-size:17px">➕ إضافة محفظة</button>
+  <hr>`+list.map(w=>`<div style="border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0">
+  <b>${w.name}</b><br><span dir="ltr">${w.number}</span><br><br>
+  <button onclick="editWallet( ${w.id} , ${w.name} , ${w.number} )">✏️ تعديل</button>
+  <button onclick="delWallet( ${w.id} )" style="color:red">🗑 حذف</button></div>`).join("");
+}
+async function addWallet(){
+  const name=document.getElementById("wName").value.trim(),number=document.getElementById("wNum").value.trim();
+  if(!name||!number)return alert("عبّ الاسم والرقم");
+  const r=await fetch(FB_DB+"/wallets",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+FB_TOKEN},body:JSON.stringify({fields:{name:{stringValue:name},number:{stringValue:number},active:{booleanValue:true}}})});
+  if(!r.ok){FB_TOKEN="";localStorage.removeItem("fb_admin_token");return alert("انتهت الجلسة، افتح المحافظ مرة ثانية");}
+  showWallets();
+}
+async function delWallet(id){
+  if(!confirm("حذف المحفظة؟"))return;
+  await fetch(FB_DB+"/wallets/"+id,{method:"DELETE",headers:{"Authorization":"Bearer "+FB_TOKEN}});
+  showWallets();
+}
+async function editWallet(id,oldName,oldNum){
+  const name=prompt("اسم المحفظة:",oldName);if(name===null)return;
+  const number=prompt("رقم المحفظة:",oldNum);if(number===null)return;
+  await fetch(FB_DB+"/wallets/"+id+"?updateMask.fieldPaths=name&updateMask.fieldPaths=number",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+FB_TOKEN},body:JSON.stringify({fields:{name:{stringValue:name},number:{stringValue:number}}})});
+  showWallets();
+}
+const wb=document.createElement("button");
+wb.textContent="💳 المحافظ";
+wb.style.cssText="position:fixed;left:10px;bottom:175px;z-index:9999;padding:10px 14px;border-radius:20px;border:0;background:#111;color:#fff;font-size:15px";
+wb.onclick=showWallets;
+document.body.appendChild(wb);
+</script>
 </body>
 </html>
