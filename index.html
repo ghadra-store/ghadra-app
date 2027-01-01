@@ -1300,5 +1300,78 @@ wb.style.cssText="position:fixed;left:10px;bottom:175px;z-index:9999;padding:10p
 wb.onclick=showWallets;
 document.body.appendChild(wb);
 </script>
+<script>
+let wImg="";
+function pickImg(file,cb){
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement("canvas");
+    const s=Math.min(1,300/img.width);
+    c.width=img.width*s;c.height=img.height*s;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    cb(c.toDataURL("image/jpeg",0.8));
+  };
+  img.src=URL.createObjectURL(file);
+}
+async function fbWallets2(){
+  const r=await fetch(FB_DB+"/wallets?pageSize=100");
+  const d=await r.json();
+  return (d.documents||[]).map(x=>({id:x.name.split("/").pop(),name:x.fields.name?.stringValue||"",number:x.fields.number?.stringValue||"",image:x.fields.image?.stringValue||""}));
+}
+async function showWallets2(){
+  if(!await fbLogin())return;
+  wImg="";
+  let box=document.getElementById("walletBox");
+  if(!box){box=document.createElement("div");box.id="walletBox";box.style.cssText="position:fixed;inset:0;background:#fff;z-index:99999;overflow:auto;padding:20px;direction:rtl;font-family:sans-serif";document.body.appendChild(box);}
+  const list=await fbWallets2();
+  box.innerHTML=`<button id="wClose" style="float:left;font-size:22px">✕</button>
+  <h2>💳 المحافظ</h2>
+  <input id="wName" placeholder="اسم المحفظة" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <input id="wNum" placeholder="رقم المحفظة" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+  <label style="display:block;padding:12px;border:1px dashed #999;border-radius:10px;text-align:center;margin:6px 0">🖼 اختر صورة المحفظة<input id="wFile" type="file" accept="image/*" style="display:none"></label>
+  <img id="wPrev" style="max-width:120px;display:none;margin:6px auto">
+  <button id="wAdd" style="width:100%;padding:14px;background:#16a34a;color:#fff;border:0;border-radius:10px;font-size:17px">➕ إضافة محفظة</button><hr>`
+  +list.map(w=>`<div style="border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0;text-align:center">
+  ${w.image?`<img src="${w.image}" style="max-width:120px;max-height:120px;border-radius:10px"><br>`:""}
+  <b>${w.name}</b><br><span dir="ltr">${w.number}</span><br><br>
+  <label style="padding:10px 14px;border:1px solid #999;border-radius:8px">🖼 الصورة<input type="file" accept="image/*" class="wImgFile" data-id="${w.id}" style="display:none"></label>
+  <button class="wEdit" data-id="${w.id}" data-name="${w.name}" data-num="${w.number}" style="padding:10px 14px">✏️ تعديل</button>
+  <button class="wDel" data-id="${w.id}" style="padding:10px 14px;color:red">🗑 حذف</button></div>`).join("");
+  document.getElementById("wClose").onclick=()=>box.remove();
+  document.getElementById("wFile").onchange=e=>{
+    if(!e.target.files[0])return;
+    pickImg(e.target.files[0],d=>{wImg=d;const p=document.getElementById("wPrev");p.src=d;p.style.display="block";});
+  };
+  document.getElementById("wAdd").onclick=async()=>{
+    const name=document.getElementById("wName").value.trim(),number=document.getElementById("wNum").value.trim();
+    if(!name||!number)return alert("عبّ الاسم والرقم");
+    const r=await fetch(FB_DB+"/wallets",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+FB_TOKEN},body:JSON.stringify({fields:{name:{stringValue:name},number:{stringValue:number},image:{stringValue:wImg},active:{booleanValue:true}}})});
+    if(!r.ok)return alert("فشلت الإضافة: "+r.status);
+    showWallets2();
+  };
+  box.querySelectorAll(".wImgFile").forEach(f=>f.onchange=()=>{
+    if(!f.files[0])return;
+    pickImg(f.files[0],async d=>{
+      const r=await fetch(FB_DB+"/wallets/"+f.dataset.id+"?updateMask.fieldPaths=image",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+FB_TOKEN},body:JSON.stringify({fields:{image:{stringValue:d}}})});
+      if(!r.ok)return alert("فشل حفظ الصورة: "+r.status);
+      showWallets2();
+    });
+  });
+  box.querySelectorAll(".wDel").forEach(b=>b.onclick=async()=>{
+    if(!confirm("حذف المحفظة؟"))return;
+    const r=await fetch(FB_DB+"/wallets/"+b.dataset.id,{method:"DELETE",headers:{"Authorization":"Bearer "+FB_TOKEN}});
+    if(!r.ok)return alert("فشل الحذف: "+r.status);
+    showWallets2();
+  });
+  box.querySelectorAll(".wEdit").forEach(b=>b.onclick=async()=>{
+    const name=prompt("اسم المحفظة:",b.dataset.name);if(name===null)return;
+    const number=prompt("رقم المحفظة:",b.dataset.num);if(number===null)return;
+    const r=await fetch(FB_DB+"/wallets/"+b.dataset.id+"?updateMask.fieldPaths=name&updateMask.fieldPaths=number",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+FB_TOKEN},body:JSON.stringify({fields:{name:{stringValue:name},number:{stringValue:number}}})});
+    if(!r.ok)return alert("فشل التعديل: "+r.status);
+    showWallets2();
+  });
+}
+wb.onclick=showWallets2;
+</script>
 </body>
 </html>
