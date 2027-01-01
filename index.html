@@ -326,10 +326,10 @@ function openCat(name){
         inp.click();
         openCat(name);
       };
-      //d.appendChild(ed);
+          if(location.search.includes('admin=1'))d.appendChild(ed);
       let del=document.createElement("button");del.textContent="حذف";
       del.onclick=()=>{let a=getP();a.splice(p[3],1);localStorage.setItem("ghadraP2",JSON.stringify(a));openCat(name)};
-      //d.appendChild(del);
+      if(location.search.includes( 'admin=1'))d.appendChild(del);
     }
     box.appendChild(d);
   });
