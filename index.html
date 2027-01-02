@@ -340,10 +340,7 @@ function showPanel(t,b){
   panel.innerHTML="<b>"+t+"</b>"+b+'<button onclick="panel.style.display=\'none\'" style="width:100%;margin-top:12px;padding:10px;border:0;border-radius:10px;background:#eee">إغلاق</button>';
   panel.style.display="block";
 }
-  function showFav(){
-  let a=JSON.parse(localStorage.getItem("ghadraFav")||"[]");
-  let rows=a.map((x,i)=>"<div style='display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee'>"+(x.img?"<img src='"+x.img+"' style='width:50px;height:50px;object-fit:cover;border-radius:8px'>":"")+"<span>"+x.name+"<br><b>"+x.price+" ريال</b></span><button onclick='favCart("+i+")'>أضف للسلة</button><button onclick='delFav("+i+")'>حذف</button></div>").join("");
-  showPanel("❤️ المفضلة",rows||"<br>ما في منتجات مفضلة بعد");
+  function showFav(){let o=JSON.parse(localStorage.getItem("ghadraOrders")||"[]");if(!o.length){showPanel("🚚 سجل الطلبات","<br>ما عندك طلبات بعد");return}showPanel("🚚 سجل الطلبات","<br>جاري التحميل...");Promise.all(o.slice().reverse().map(id=>fetch(FB_DB+"/orders/"+id).then(r=>r.json()).catch(()=>null))).then(list=>{let rows=list.filter(d=>d&&d.fields).map(d=>"<div style='padding:10px 0;border-bottom:1px solid #eee'><b style='color:#16a34a'>"+(d.fields.status?.stringValue||"")+"</b><br>"+(d.fields.items?.stringValue||"").replace(/\n/g,"<br>")+"<br><b>المجموع: "+(d.fields.total?.integerValue||0)+" ريال</b><br><small>"+(d.fields.time?.stringValue||"")+"</small></div>").join("");showPanel("🚚 سجل الطلبات",rows||"<br>ما قدرنا نجيب طلباتك")})}
 }
 function favCart(i){
   let a=JSON.parse(localStorage.getItem("ghadraFav")||"[]");
@@ -358,7 +355,7 @@ function delFav(i){
 function showCart(){
   let c=getCart(),total=0,rows="";
   c.forEach((x,i)=>{total+=x.price*x.qty;rows+="<div style='display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee'><span>"+x.name+" × "+x.qty+"</span><b>"+(x.price*x.qty)+" ريال</b><button onclick='delItem("+i+")'>حذف</button></div>"});
-  showPanel("🛒 السلة",(rows||"<br>السلة فاضية")+"<div style='display:flex;justify-content:space-between;padding-top:12px;font-size:19px'><span>المجموع</span><b>"+total+" ريال</b></div>");
+showPanel("🛒 السلة",(rows||"<br>السلة فاضية")+"<div style='display:flex;justify-content:space-between;padding-top:12px;font-size:19px'><span>المجموع</span><b>"+total+" ريال</b></div><button onclick='wa.click()' style='width:100%;padding:12px;background:#16a34a;color:#fff;border:0;border-radius:10px;margin-top:10px'>✅ إتمام الطلب</button><button onclick='clear.click();showCart()' style='width:100%;padding:12px;background:#c0392b;color:#fff;border:0;border-radius:10px;margin-top:8px'>🗑 تفريغ السلة</button>");
 }
 function delItem(i){let c=getCart();c.splice(i,1);setCart(c);showCart()}
 function goHome(){panel.style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
@@ -370,7 +367,7 @@ wa.onclick=()=>{
   let total=0;
   let lines=c.map(x=>{total+=x.price*x.qty;return "• "+x.name+" × "+x.qty+" = "+(x.price*x.qty)+" ريال"});
   let msg="طلب جديد من متجر غدرة:\n"+lines.join("\n")+"\n\nالمجموع: "+total+" ريال";
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+  fetch(FB_DB+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{items:{stringValue:lines.join("\n")},total:{integerValue:String(total)},status:{stringValue:"تم استلام الطلب"},time:{stringValue:new Date().toLocaleString()}}})}).then(r=>r.json()).then(d=>{if(d.name){let o=JSON.parse(localStorage.getItem("ghadraOrders")||"[]");o.push(d.name.split("/").pop());localStorage.setItem("ghadraOrders",JSON.stringify(o));setCart([]);alert("تم استلام طلبك ✅");showFav()}else alert("ما انحفظ الطلب، جرّب مرة ثانية")}).catch(()=>alert("ما انحفظ الطلب، تأكد من النت"));
 };
 plus.onclick=()=>admin.style.display="block";
 saveP.onclick=()=>{
