@@ -1373,5 +1373,25 @@ async function showWallets2(){
 }
 wb.onclick=showWallets2;
 </script>
+<script>
+(function(){
+function leaf(e){return e.children.length===0}
+function bottom(e){let p=e;while(p){let s=getComputedStyle(p);if(s.position==='fixed'&&parseInt(s.bottom)<80)return true;p=p.parentElement}return false}
+function fix(){
+document.querySelectorAll('button,a,div,span').forEach(e=>{
+if(!leaf(e))return;
+let t=(e.innerText||'').trim();
+let b=e.closest('button,a')||e;
+if(t.includes('اطلب عبر واتساب'))b.style.display='none';
+if(t==='المحافظ')b.style.display='none';
+if(t==='توصيل سريع')e.innerText='العروض والخصومات';
+if(t==='المفضلة')e.innerText='سجل الطلبات';
+if(t==='الأقسام'&&bottom(e))e.innerText='الشكاوي';
+if(t==='+'&&bottom(e))b.style.display='none';
+});
+}
+setInterval(fix,500);fix();
+})();
+</script>
 </body>
 </html>
